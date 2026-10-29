@@ -438,6 +438,9 @@ class AppString {
   static const String equipmentCurrency = 'Devise';
   static const String equipmentComment = 'Détail (optionnel)';
   static const String equipmentCommentHint = 'Référence, lieu d\'achat, date de montage…';
+  static const String equipmentPurchaseDate = 'Date d\'achat (optionnel)';
+  static const String equipmentPurchaseDateClear = 'Effacer la date';
+  static const String equipmentPurchasedOn = 'Acheté le {0}';
   static const String equipmentCountOne = '1 équipement';
   static const String equipmentCountMany = '{0} équipements';
   static const String equipmentTotalOf = 'Total : {0}';

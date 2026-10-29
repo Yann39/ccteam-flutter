@@ -27,18 +27,35 @@ class BikeEquipment {
   CurrencyCode currency;
   String? comment;
 
-  BikeEquipment({this.id, required this.designation, this.price, this.currency = CurrencyCode.chf, this.comment});
+  /// Day the part was bought, optional.
+  DateTime? purchaseDate;
+
+  BikeEquipment({
+    this.id,
+    required this.designation,
+    this.price,
+    this.currency = CurrencyCode.chf,
+    this.comment,
+    this.purchaseDate,
+  });
 
   BikeEquipment.fromJson(Map<String, dynamic> json)
     : id = json['id'] != null ? int.parse(json['id'].toString()) : null,
       designation = json['designation'] ?? '',
       price = (json['price'] as num?)?.toDouble(),
       currency = CurrencyCode.fromCode(json['currency']),
-      comment = json['comment'];
+      comment = json['comment'],
+      purchaseDate = json['purchaseDate'] != null ? DateTime.parse(json['purchaseDate']) : null;
 
   /// Copy, so a form can be edited and cancelled without touching the displayed data.
-  BikeEquipment copy() =>
-      BikeEquipment(id: id, designation: designation, price: price, currency: currency, comment: comment);
+  BikeEquipment copy() => BikeEquipment(
+    id: id,
+    designation: designation,
+    price: price,
+    currency: currency,
+    comment: comment,
+    purchaseDate: purchaseDate,
+  );
 
   /// Sum of the prices of the given [equipments], per currency (amounts are never converted).
   static Map<CurrencyCode, double> sumPrices(Iterable<BikeEquipment> equipments) {

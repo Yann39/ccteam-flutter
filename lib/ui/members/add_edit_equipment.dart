@@ -21,11 +21,13 @@ import 'package:ccteam/models/bike.dart';
 import 'package:ccteam/models/bike_equipment.dart';
 import 'package:ccteam/models/bike_maintenance.dart';
 import 'package:ccteam/providers/bike_equipment_provider.dart';
+import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/maintenance_utils.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:ccteam/widgets/form_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 /// Route arguments of the [AddEditEquipment] page: the [bike] the part is fitted to, and the [equipment] to edit
@@ -37,7 +39,8 @@ class EquipmentFormArguments {
   const EquipmentFormArguments({required this.bike, this.equipment});
 }
 
-/// Form to add or edit an equipment of a bike: designation, optional price with its currency, and a comment.
+/// Form to add or edit an equipment of a bike: designation, optional price with its currency, optional purchase date,
+/// and a comment.
 class AddEditEquipment extends StatefulWidget {
   const AddEditEquipment({Key? key}) : super(key: key);
 
@@ -51,6 +54,8 @@ class _AddEditEquipmentState extends State<AddEditEquipment> {
   static const int _maxCommentLength = 500;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  final TextEditingController _purchaseDateController = TextEditingController();
 
   late Bike _bike;
   late BikeEquipment _equipment;
@@ -79,6 +84,28 @@ class _AddEditEquipmentState extends State<AddEditEquipment> {
         currency: equipments.isNotEmpty ? equipments.last.currency : CurrencyCode.chf,
       );
     }
+    _setPurchaseDate(_equipment.purchaseDate);
+  }
+
+  @override
+  void dispose() {
+    _purchaseDateController.dispose();
+    super.dispose();
+  }
+
+  void _setPurchaseDate(DateTime? date) {
+    _equipment.purchaseDate = date;
+    _purchaseDateController.text = date == null ? '' : DateFormat(DATE_FORMAT_DAY).format(date);
+  }
+
+  Future<void> _choosePurchaseDate() async {
+    final DateTime? result = await showDatePicker(
+      context: context,
+      initialDate: _equipment.purchaseDate ?? DateTime.now(),
+      firstDate: DateTime(1990, 1, 1),
+      lastDate: DateTime.now(),
+    );
+    if (result != null) setState(() => _setPurchaseDate(result));
   }
 
   Widget _buildDesignationField() {
@@ -128,6 +155,26 @@ class _AddEditEquipmentState extends State<AddEditEquipment> {
           ),
         ),
       ],
+    );
+  }
+
+  /// Optional purchase date, picked from a calendar, with a button to remove it once set.
+  Widget _buildPurchaseDateField() {
+    return TextFormField(
+      controller: _purchaseDateController,
+      readOnly: true,
+      onTap: _choosePurchaseDate,
+      decoration: InputDecoration(
+        icon: const Icon(Icons.calendar_today),
+        labelText: AppString.equipmentPurchaseDate,
+        suffixIcon: _equipment.purchaseDate == null
+            ? null
+            : IconButton(
+                tooltip: AppString.equipmentPurchaseDateClear,
+                icon: const Icon(Icons.clear),
+                onPressed: () => setState(() => _setPurchaseDate(null)),
+              ),
+      ),
     );
   }
 
@@ -192,7 +239,7 @@ class _AddEditEquipmentState extends State<AddEditEquipment> {
       formKey: _formKey,
       onSave: _submit,
       onDelete: _isEditing ? _confirmAndDelete : null,
-      fields: <Widget>[_buildDesignationField(), _buildPriceField(), _buildCommentField()],
+      fields: <Widget>[_buildDesignationField(), _buildPriceField(), _buildPurchaseDateField(), _buildCommentField()],
     );
   }
 }

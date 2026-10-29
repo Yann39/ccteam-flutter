@@ -38,6 +38,7 @@ class BikeEquipmentService {
     price
     currency
     comment
+    purchaseDate
   """;
 
   /// Get the equipments of the bike with the given [bikeId].
@@ -69,13 +70,14 @@ class BikeEquipmentService {
 
     final String query =
         """
-      mutation CreateBikeEquipment(\$bikeId: Long!, \$designation: String!, \$price: Float, \$currency: CurrencyCode!, \$comment: String) {
+      mutation CreateBikeEquipment(\$bikeId: Long!, \$designation: String!, \$price: Float, \$currency: CurrencyCode!, \$comment: String, \$purchaseDate: String) {
         createBikeEquipment(
           bikeId: \$bikeId
           designation: \$designation
           price: \$price
           currency: \$currency
           comment: \$comment
+          purchaseDate: \$purchaseDate
         ) {
           $_equipmentFields
         }
@@ -91,13 +93,14 @@ class BikeEquipmentService {
 
     final String query =
         """
-      mutation UpdateBikeEquipment(\$equipmentId: Long!, \$designation: String!, \$price: Float, \$currency: CurrencyCode!, \$comment: String) {
+      mutation UpdateBikeEquipment(\$equipmentId: Long!, \$designation: String!, \$price: Float, \$currency: CurrencyCode!, \$comment: String, \$purchaseDate: String) {
         updateBikeEquipment(
           equipmentId: \$equipmentId
           designation: \$designation
           price: \$price
           currency: \$currency
           comment: \$comment
+          purchaseDate: \$purchaseDate
         ) {
           $_equipmentFields
         }
@@ -144,6 +147,7 @@ class BikeEquipmentService {
     'price': equipment.price,
     'currency': equipment.currency.code,
     'comment': equipment.comment,
+    'purchaseDate': equipment.purchaseDate?.toIso8601String(),
   };
 
   Future<List<BikeEquipment>> _mutate(String query, String field, Map<String, dynamic> variables) async {

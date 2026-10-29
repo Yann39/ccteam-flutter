@@ -21,10 +21,12 @@ import 'package:ccteam/models/bike.dart';
 import 'package:ccteam/models/bike_equipment.dart';
 import 'package:ccteam/providers/bike_equipment_provider.dart';
 import 'package:ccteam/ui/members/add_edit_equipment.dart';
+import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/maintenance_utils.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 /// Equipments of a bike, for the equipment tab of the bike detail page: a card like the other tabs ones, starting
@@ -101,8 +103,9 @@ class BikeEquipmentList extends StatelessWidget {
     );
   }
 
-  /// One equipment over the whole width: designation with its detail below, the price, then the drag handle. A long
-  /// press anywhere on the line drags it too. The divider above belongs to the line, so it moves with it.
+  /// One equipment over the whole width: designation with its detail and purchase date below, the price, then the
+  /// drag handle. A long press anywhere on the line drags it too. The divider above belongs to the line, so it moves
+  /// with it.
   Widget _buildItem(BuildContext context, BikeEquipment equipment, int index) {
     return Column(
       key: ValueKey<int?>(equipment.id),
@@ -136,6 +139,15 @@ class BikeEquipmentList extends StatelessWidget {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(color: Colors.black.withAlpha(150), fontSize: 12.5),
+                            ),
+                          ],
+                          if (equipment.purchaseDate != null) ...[
+                            const SizedBox(height: 2.0),
+                            Text(
+                              AppString.format(AppString.equipmentPurchasedOn, [
+                                DateFormat(DATE_FORMAT_DAY).format(equipment.purchaseDate!),
+                              ]),
+                              style: TextStyle(color: Colors.black.withAlpha(150), fontSize: 12.0),
                             ),
                           ],
                         ],

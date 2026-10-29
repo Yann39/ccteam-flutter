@@ -100,7 +100,7 @@ class BikeSheetPdf {
     return document.save();
   }
 
-  /// One equipment between two rules: designation, with its comment below it.
+  /// One equipment between two rules: designation, with its purchase date on the right and its comment below it.
   static pw.Widget _equipment(BikeEquipment equipment, {required bool first}) {
     final pw.BorderSide side = pw.BorderSide(color: PdfUtils.rule, width: 0.5);
     return pw.Container(
@@ -112,7 +112,24 @@ class BikeSheetPdf {
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: <pw.Widget>[
-          pw.Text(PdfUtils.text(equipment.designation), style: const pw.TextStyle(fontSize: 10.5)),
+          pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: <pw.Widget>[
+              pw.Expanded(
+                child: pw.Text(PdfUtils.text(equipment.designation), style: const pw.TextStyle(fontSize: 10.5)),
+              ),
+              if (equipment.purchaseDate != null)
+                pw.Padding(
+                  padding: const pw.EdgeInsets.only(left: 12),
+                  child: pw.Text(
+                    PdfUtils.text(
+                      AppString.format(AppString.equipmentPurchasedOn, [PdfUtils.date(equipment.purchaseDate!)]),
+                    ),
+                    style: pw.TextStyle(fontSize: 9, color: PdfUtils.muted),
+                  ),
+                ),
+            ],
+          ),
           if (equipment.comment != null)
             pw.Padding(
               padding: const pw.EdgeInsets.only(top: 1),
