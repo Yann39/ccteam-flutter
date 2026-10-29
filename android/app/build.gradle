@@ -47,6 +47,8 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Required when setting minSdkVersion to 20 or lower
         multiDexEnabled true
+        // name under the launcher icon, see the debug build type
+        manifestPlaceholders = [appLabel: "CCTeam"]
     }
 
     compileOptions {
@@ -67,6 +69,12 @@ android {
     }
 
     buildTypes {
+        // a local build is a separate app (net.ccteam.dev, registered in the Firebase project as well), so it installs
+        // next to the Play Store one instead of replacing it
+        debug {
+            applicationIdSuffix ".dev"
+            manifestPlaceholders = [appLabel: "CCTeam DEV"]
+        }
         release {
             signingConfig signingConfigs.release
         }
