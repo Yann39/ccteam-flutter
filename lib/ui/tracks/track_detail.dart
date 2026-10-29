@@ -590,10 +590,10 @@ class _TrackDetailState extends State<TrackDetail> {
                   const SizedBox(height: 2.0),
                   Row(
                     children: <Widget>[
-                      Icon(Icons.euro_symbol, size: 12.0, color: Colors.purple[700]),
+                      Icon(Icons.payments_outlined, size: 12.0, color: Colors.purple[700]),
                       const SizedBox(width: 2.0),
                       Text(
-                        StringUtils.formatPrice(event.price ?? 0.0),
+                        "${StringUtils.formatPrice(event.price ?? 0.0)} EUR",
                         style: TextStyle(color: Colors.black.withValues(alpha: 0.75), fontSize: 12.0, height: 1.1),
                       ),
                     ],

@@ -268,7 +268,7 @@ class _AddEditEventState extends State<AddEditEvent> {
 
     final _priceField = TextFormField(
       decoration: const InputDecoration(
-        icon: Icon(Icons.attach_money),
+        icon: Icon(Icons.payments_outlined),
         hintText: AppString.eventPriceHint,
         labelText: AppString.eventPrice,
       ),

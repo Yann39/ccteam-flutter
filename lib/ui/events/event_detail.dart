@@ -930,10 +930,10 @@ class EventDetail extends StatelessWidget {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: <Widget>[
-                                    Icon(Icons.euro_symbol, size: 38, color: Colors.purple[700]),
+                                    Icon(Icons.payments_outlined, size: 38, color: Colors.purple[700]),
                                     Text(
                                       _eventDetailProvider.currentEvent.price != null
-                                          ? StringUtils.formatPrice(_eventDetailProvider.currentEvent.price!)
+                                          ? "${StringUtils.formatPrice(_eventDetailProvider.currentEvent.price!)} EUR"
                                           : "",
                                       textAlign: TextAlign.center,
                                       maxLines: 2,

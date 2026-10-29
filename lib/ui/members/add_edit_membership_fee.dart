@@ -88,7 +88,7 @@ class _AddEditMembershipFeeState extends State<AddEditMembershipFee> {
 
     final _amountField = TextFormField(
       initialValue: _amount?.toString() ?? '',
-      decoration: const InputDecoration(icon: Icon(Icons.euro), labelText: AppString.membershipFeeAmount),
+      decoration: const InputDecoration(icon: Icon(Icons.payments_outlined), labelText: AppString.membershipFeeAmount),
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       validator: (value) {
         if (value == null || value.isEmpty) {

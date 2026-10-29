@@ -253,10 +253,10 @@ class EventCard extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(width: 8.0),
-                              Icon(Icons.euro_symbol, size: 14, color: Colors.purple[700]),
+                              Icon(Icons.payments_outlined, size: 14, color: Colors.purple[700]),
                               SizedBox(width: 4.0),
                               Text(
-                                "${StringUtils.formatPrice(event.price ?? 0.0)}€",
+                                "${StringUtils.formatPrice(event.price ?? 0.0)} EUR",
                                 style: TextStyle(color: Colors.white, fontSize: 13),
                               ),
                             ],

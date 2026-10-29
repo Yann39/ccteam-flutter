@@ -527,7 +527,7 @@ class AppString {
   static const String eventDescription = 'Description';
   static const String eventDescriptionHint = 'Description de l\'événement';
   static const String eventDescriptionMandatory = 'La description est obligatoire';
-  static const String eventPrice = 'Prix';
+  static const String eventPrice = 'Prix (EUR)';
   static const String eventPriceHint = 'Prix de l\'événement';
   static const String eventPriceMandatory = 'Le prix est obligatoire';
   static const String eventPriceNotValid = 'Le prix indiqué n\'est pas valide';
@@ -663,7 +663,7 @@ class AppString {
   static const String membershipFeeYear = 'Année';
   static const String membershipFeeYearMandatory = 'Veuillez entrer une année';
   static const String membershipFeeYearNotValid = 'Veuillez entrer une année valide';
-  static const String membershipFeeAmount = 'Montant (€)';
+  static const String membershipFeeAmount = 'Montant (EUR)';
   static const String membershipFeeAmountMandatory = 'Veuillez entrer un montant';
   static const String membershipFeeAmountNotValid = 'Veuillez entrer un montant valide';
   static const String membershipFeePaid = 'Payée ?';

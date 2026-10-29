@@ -30,11 +30,8 @@ class MaintenanceUtils {
   /// "18 400 km".
   static String formatKm(int km) => "${_kmFormat.format(km)} km";
 
-  /// "CHF 380.00" / "380.00 €".
-  static String formatPrice(double amount, CurrencyCode currency) {
-    final String value = _priceFormat.format(amount);
-    return currency == CurrencyCode.eur ? "$value €" : "CHF $value";
-  }
+  /// "CHF 380.00" / "EUR 380.00", the currency code rather than the € sign so both read the same way.
+  static String formatPrice(double amount, CurrencyCode currency) => "${currency.code} ${_priceFormat.format(amount)}";
 
   /// Parse a price as typed by a member ("380", "380.50", "380,50", "1'200"), `null` when empty or invalid.
   static double? parsePrice(String? value) {
@@ -42,7 +39,7 @@ class MaintenanceUtils {
     return double.tryParse(value.trim().replaceAll(',', '.').replaceAll(' ', '').replaceAll("'", ''));
   }
 
-  /// Amounts per currency as "CHF 1 200.00 · 80.00 €" (amounts are never converted), each divided by [divisor].
+  /// Amounts per currency as "CHF 1 200.00 · EUR 80.00" (amounts are never converted), each divided by [divisor].
   /// Returns `null` when there is no amount.
   static String? formatAmounts(Map<CurrencyCode, double> totals, {double divisor = 1}) {
     if (totals.isEmpty) return null;

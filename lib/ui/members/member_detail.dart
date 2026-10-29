@@ -359,7 +359,7 @@ class MemberDetail extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        "${fee.amount} €",
+                        "${fee.amount} EUR",
                         style: TextStyle(color: Colors.black.withAlpha(204)),
                         textAlign: TextAlign.center,
                       ),
