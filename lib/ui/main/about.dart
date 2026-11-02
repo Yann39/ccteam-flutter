@@ -232,6 +232,7 @@ class _AboutState extends State<About> {
                   children: <Widget>[
                     _featureBullet(Icons.event, AppString.aboutFeatureCalendar),
                     _featureBullet(Icons.group, AppString.aboutFeatureMembers),
+                    _featureBullet(Icons.build, AppString.aboutFeatureMaintenance),
                     _featureBullet(Icons.place, AppString.aboutFeatureTracks),
                     _featureBullet(Icons.timer, AppString.aboutFeatureChronos),
                     _featureBullet(Icons.bar_chart, AppString.aboutFeatureStats),

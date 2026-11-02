@@ -43,6 +43,7 @@ class AppString {
   static const String aboutFeaturesTitle = 'Fonctionnalités principales';
   static const String aboutFeatureCalendar = 'Calendrier des roulages et inscriptions';
   static const String aboutFeatureMembers = 'Annuaire des membres et de leurs motos';
+  static const String aboutFeatureMaintenance = 'Suivi de l\'entretien de vos motos et rappels';
   static const String aboutFeatureTracks = 'Fiches des circuits et records du tour';
   static const String aboutFeatureChronos = 'Suivi de vos chronos personnels';
   static const String aboutFeatureStats = 'Statistiques personnelles et diagrammes';
