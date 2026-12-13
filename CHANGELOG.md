@@ -128,3 +128,11 @@
 - Fixed title of the lap record form showing "Modifier un chrono" when adding a lap record
 - Fixed title of the event form showing "Ajouter un événement" when editing an event
 - Display an error and go to the login page if an unexpected error occurs at startup, instead of loading forever
+
+# 1.3.3
+
+in progress
+
+- Added possibility to define the purchase date of a bike equipment
+- Added possibility to define the reference number of a bike equipment
+- Added a point about bike service plans in the About page

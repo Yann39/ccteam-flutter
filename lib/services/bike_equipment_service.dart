@@ -35,6 +35,7 @@ class BikeEquipmentService {
   static const String _equipmentFields = """
     id
     designation
+    reference
     price
     currency
     comment
@@ -70,10 +71,11 @@ class BikeEquipmentService {
 
     final String query =
         """
-      mutation CreateBikeEquipment(\$bikeId: Long!, \$designation: String!, \$price: Float, \$currency: CurrencyCode!, \$comment: String, \$purchaseDate: String) {
+      mutation CreateBikeEquipment(\$bikeId: Long!, \$designation: String!, \$reference: String, \$price: Float, \$currency: CurrencyCode!, \$comment: String, \$purchaseDate: String) {
         createBikeEquipment(
           bikeId: \$bikeId
           designation: \$designation
+          reference: \$reference
           price: \$price
           currency: \$currency
           comment: \$comment
@@ -93,10 +95,11 @@ class BikeEquipmentService {
 
     final String query =
         """
-      mutation UpdateBikeEquipment(\$equipmentId: Long!, \$designation: String!, \$price: Float, \$currency: CurrencyCode!, \$comment: String, \$purchaseDate: String) {
+      mutation UpdateBikeEquipment(\$equipmentId: Long!, \$designation: String!, \$reference: String, \$price: Float, \$currency: CurrencyCode!, \$comment: String, \$purchaseDate: String) {
         updateBikeEquipment(
           equipmentId: \$equipmentId
           designation: \$designation
+          reference: \$reference
           price: \$price
           currency: \$currency
           comment: \$comment
@@ -144,6 +147,7 @@ class BikeEquipmentService {
 
   Map<String, dynamic> _equipmentVariables(BikeEquipment equipment) => {
     'designation': equipment.designation,
+    'reference': equipment.reference,
     'price': equipment.price,
     'currency': equipment.currency.code,
     'comment': equipment.comment,

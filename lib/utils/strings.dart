@@ -435,10 +435,13 @@ class AppString {
   static const String equipmentDesignation = 'Désignation';
   static const String equipmentDesignationHint = 'Ex. échappement Akrapovič, levier court…';
   static const String equipmentDesignationMandatory = 'La désignation est obligatoire';
+  static const String equipmentReference = 'Référence (optionnel)';
+  static const String equipmentReferenceHint = 'Ex. numéro de pièce du fabricant';
+  static const String equipmentReferenceShort = 'Réf. {0}';
   static const String equipmentPrice = 'Prix (optionnel)';
   static const String equipmentCurrency = 'Devise';
   static const String equipmentComment = 'Détail (optionnel)';
-  static const String equipmentCommentHint = 'Référence, lieu d\'achat, date de montage…';
+  static const String equipmentCommentHint = 'Lieu d\'achat, date de montage…';
   static const String equipmentPurchaseDate = 'Date d\'achat (optionnel)';
   static const String equipmentPurchaseDateClear = 'Effacer la date';
   static const String equipmentPurchasedOn = 'Acheté le {0}';

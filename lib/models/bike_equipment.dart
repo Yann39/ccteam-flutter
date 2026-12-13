@@ -23,6 +23,9 @@ import 'package:ccteam/models/bike_maintenance.dart';
 class BikeEquipment {
   int? id;
   String designation;
+
+  /// Reference number of the part (manufacturer part number...), optional.
+  String? reference;
   double? price;
   CurrencyCode currency;
   String? comment;
@@ -33,6 +36,7 @@ class BikeEquipment {
   BikeEquipment({
     this.id,
     required this.designation,
+    this.reference,
     this.price,
     this.currency = CurrencyCode.chf,
     this.comment,
@@ -42,6 +46,7 @@ class BikeEquipment {
   BikeEquipment.fromJson(Map<String, dynamic> json)
     : id = json['id'] != null ? int.parse(json['id'].toString()) : null,
       designation = json['designation'] ?? '',
+      reference = json['reference'],
       price = (json['price'] as num?)?.toDouble(),
       currency = CurrencyCode.fromCode(json['currency']),
       comment = json['comment'],
@@ -51,6 +56,7 @@ class BikeEquipment {
   BikeEquipment copy() => BikeEquipment(
     id: id,
     designation: designation,
+    reference: reference,
     price: price,
     currency: currency,
     comment: comment,

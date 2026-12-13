@@ -29,7 +29,8 @@ import 'package:ccteam/utils/strings.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-/// Builds the sheet of a bike as a PDF document: bike details, then the parts fitted to it with their comment.
+/// Builds the sheet of a bike as a PDF document: bike details, then the parts fitted to it with their reference and
+/// comment.
 /// The maintenance history has its own document (see `MaintenancePdf`), and the prices are left out like in the
 /// logbook: the sheet is meant to be handed to a buyer or a garage.
 ///
@@ -100,7 +101,8 @@ class BikeSheetPdf {
     return document.save();
   }
 
-  /// One equipment between two rules: designation, with its purchase date on the right and its comment below it.
+  /// One equipment between two rules: designation followed by its reference, with its purchase date on the right and
+  /// its comment below it.
   static pw.Widget _equipment(BikeEquipment equipment, {required bool first}) {
     final pw.BorderSide side = pw.BorderSide(color: PdfUtils.rule, width: 0.5);
     return pw.Container(
@@ -116,7 +118,21 @@ class BikeSheetPdf {
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: <pw.Widget>[
               pw.Expanded(
-                child: pw.Text(PdfUtils.text(equipment.designation), style: const pw.TextStyle(fontSize: 10.5)),
+                child: pw.RichText(
+                  text: pw.TextSpan(
+                    text: PdfUtils.text(equipment.designation),
+                    style: const pw.TextStyle(fontSize: 10.5),
+                    children: <pw.InlineSpan>[
+                      if (equipment.reference != null)
+                        pw.TextSpan(
+                          text: PdfUtils.text(
+                            "   ${AppString.format(AppString.equipmentReferenceShort, [equipment.reference!])}",
+                          ),
+                          style: pw.TextStyle(fontSize: 9, color: PdfUtils.muted),
+                        ),
+                    ],
+                  ),
+                ),
               ),
               if (equipment.purchaseDate != null)
                 pw.Padding(

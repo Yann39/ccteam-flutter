@@ -39,8 +39,8 @@ class EquipmentFormArguments {
   const EquipmentFormArguments({required this.bike, this.equipment});
 }
 
-/// Form to add or edit an equipment of a bike: designation, optional price with its currency, optional purchase date,
-/// and a comment.
+/// Form to add or edit an equipment of a bike: designation, optional reference number, optional price with its
+/// currency, optional purchase date, and a comment.
 class AddEditEquipment extends StatefulWidget {
   const AddEditEquipment({Key? key}) : super(key: key);
 
@@ -51,6 +51,7 @@ class AddEditEquipment extends StatefulWidget {
 class _AddEditEquipmentState extends State<AddEditEquipment> {
   /// Maximum lengths, the sizes of the backend columns.
   static const int _maxDesignationLength = 128;
+  static const int _maxReferenceLength = 64;
   static const int _maxCommentLength = 500;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -120,6 +121,20 @@ class _AddEditEquipmentState extends State<AddEditEquipment> {
       ),
       onSaved: (value) => _equipment.designation = value?.trim() ?? '',
       validator: (value) => value == null || value.trim().isEmpty ? AppString.equipmentDesignationMandatory : null,
+    );
+  }
+
+  /// Optional reference number, only shown in this form.
+  Widget _buildReferenceField() {
+    return TextFormField(
+      initialValue: _equipment.reference,
+      inputFormatters: [LengthLimitingTextInputFormatter(_maxReferenceLength)],
+      decoration: const InputDecoration(
+        icon: Icon(Icons.tag),
+        labelText: AppString.equipmentReference,
+        hintText: AppString.equipmentReferenceHint,
+      ),
+      onSaved: (value) => _equipment.reference = value == null || value.trim().isEmpty ? null : value.trim(),
     );
   }
 
@@ -239,7 +254,13 @@ class _AddEditEquipmentState extends State<AddEditEquipment> {
       formKey: _formKey,
       onSave: _submit,
       onDelete: _isEditing ? _confirmAndDelete : null,
-      fields: <Widget>[_buildDesignationField(), _buildPriceField(), _buildPurchaseDateField(), _buildCommentField()],
+      fields: <Widget>[
+        _buildDesignationField(),
+        _buildReferenceField(),
+        _buildPriceField(),
+        _buildPurchaseDateField(),
+        _buildCommentField(),
+      ],
     );
   }
 }
