@@ -2,8 +2,8 @@
 
 **Flutter** mobile application for the **CCTeam** motorcycle racing club
 
-![Version](https://img.shields.io/badge/Version-1.3.2-2AAB92.svg)
-![Static Badge](https://img.shields.io/badge/Last_update-23_October_2026-blue)
+![Version](https://img.shields.io/badge/Version-1.3.3-2AAB92.svg)
+![Static Badge](https://img.shields.io/badge/Last_update-14_December_2026-blue)
 
 ![Version](https://img.shields.io/badge/Flutter-3.47.7-44D1FD.svg)
 ![Version](https://img.shields.io/badge/Dart-3.15.5-08589C.svg)

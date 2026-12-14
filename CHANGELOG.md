@@ -1,6 +1,6 @@
 # 1.3.3
 
-in progress
+2026-12-14
 
 - Use EUR instead of the € symbol for all the Euro currency values in the application
 - Added possibility to define the purchase date of a bike equipment
