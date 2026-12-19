@@ -79,12 +79,26 @@ class _AddEditMemberState extends State<AddEditMember> {
   BoardRole? _initialBoardRole;
   BoardRole? _selectedBoardRole;
 
+  // set while the form is being sent, so a double tap on Save doesn't send it twice
+  bool _saving = false;
+
   @override
   void initState() {
     super.initState();
     final MemberCreationProvider provider = Provider.of<MemberCreationProvider>(context, listen: false);
     _initialBoardRole = provider.currentMember.boardRole;
     _selectedBoardRole = _initialBoardRole;
+  }
+
+  /// Save button handler: ignore the tap while the form is already being sent.
+  Future<void> _onSave(MemberCreationProvider memberCreationProvider) async {
+    if (_saving) return;
+    _saving = true;
+    try {
+      await submitForm(memberCreationProvider);
+    } finally {
+      _saving = false;
+    }
   }
 
   /// Validate the form then submit data to backend.
@@ -370,7 +384,7 @@ class _AddEditMemberState extends State<AddEditMember> {
     return FormScaffold(
       title: AppString.profileEdit,
       formKey: _formKey,
-      onSave: () => submitForm(_memberCreationProvider),
+      onSave: () => _onSave(_memberCreationProvider),
       header: _avatarHeader,
       fields: <Widget>[
         _firstNameField,

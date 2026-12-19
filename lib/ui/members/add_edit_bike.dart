@@ -47,6 +47,9 @@ class _AddEditBikeState extends State<AddEditBike> {
   /// brand.
   bool _initialized = false;
 
+  // set while the form is being sent, so a double tap on Save doesn't send it twice
+  bool _saving = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -148,14 +151,17 @@ class _AddEditBikeState extends State<AddEditBike> {
   }
 
   void _submit() async {
+    if (_saving) return;
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
+      _saving = true;
       final bool saved;
       if (_isEditing) {
         saved = await _bikeListProvider.updateBike(_bike);
       } else {
         saved = await _bikeListProvider.addBike(_bike);
       }
+      _saving = false;
       // on failure stay on the form, the error is already displayed
       if (saved && mounted) Navigator.of(context).pop();
     }
