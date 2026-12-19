@@ -55,9 +55,8 @@ class EventDetail extends StatelessWidget {
 
   /// Navigate to the event creation form screen to edit the specified [event].
   _navigateToEditEventScreen(BuildContext context, Event event) async {
-    // set the event to be edited
-    // todo : need deep copy here else the reference will be updated even on error ?
-    Provider.of<EventCreationProvider>(context, listen: false).setEventToEdit(event);
+    // edit a copy, else the displayed event would show the form values even when the save failed
+    Provider.of<EventCreationProvider>(context, listen: false).setEventToEdit(Event.clone(event));
 
     // navigate to the event creation form screen
     Navigator.pushNamed(context, '/addEditEvent');

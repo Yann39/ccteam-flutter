@@ -55,7 +55,8 @@ class _AddEditBikeState extends State<AddEditBike> {
     _bikeListProvider = Provider.of<BikeListProvider>(context, listen: false);
     final Bike? bike = ModalRoute.of(context)!.settings.arguments as Bike?;
     if (bike != null) {
-      _bike = bike;
+      // edit a copy, else the displayed bike would show the form values even when the save failed or was cancelled
+      _bike = Bike.clone(bike);
       _isEditing = true;
     } else {
       _bike = Bike(manufacturer: BikeManufacturer.honda.name);

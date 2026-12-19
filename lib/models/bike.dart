@@ -35,6 +35,15 @@ class Bike {
     this.current,
   });
 
+  /// Copy of [bike] for the edit form, so the displayed bike only changes once the server saved the form.
+  Bike.clone(Bike bike)
+    : id = bike.id,
+      manufacturer = bike.manufacturer,
+      modelName = bike.modelName,
+      engineSize = bike.engineSize,
+      year = bike.year,
+      current = bike.current;
+
   @override
   String toString() {
     return """{

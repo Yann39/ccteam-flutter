@@ -59,21 +59,19 @@ class _ChronoDetailState extends State<ChronoDetail> {
     });
   }
 
-  /// Open the add/edit form seeded with the current record so the user
-  /// can update it. After the form pops we touch the detail provider
-  /// (the form's `onSaved` callbacks mutate the [Record] in place, so
-  /// re-setting the same instance is enough to redraw with the new
-  /// values) and re-fetch any parent list that might be holding a
-  /// stale copy of the record.
+  /// Open the add/edit form seeded with a copy of the current record so
+  /// the user can update it. The form only pops with a result once the
+  /// server saved the record: the saved copy then replaces the displayed
+  /// record and we re-fetch any parent list that might be holding a stale
+  /// copy of it. A failed or cancelled edit leaves the page untouched.
   Future<void> _editRecord(BuildContext context, Record record) async {
-    Provider.of<RecordCreationProvider>(context, listen: false).setRecordToEdit(record);
+    final RecordCreationProvider creationProvider = Provider.of<RecordCreationProvider>(context, listen: false);
+    creationProvider.setRecordToEdit(Record.clone(record));
     final dynamic result = await Navigator.pushNamed(context, '/addEditRecord');
-    if (!context.mounted) return;
-    // poke the detail provider so the page rebuilds with the (possibly mutated) record values
-    Provider.of<RecordDetailProvider>(context, listen: false).setCurrentRecord(record);
-    if (result != null) {
-      _refreshParentLists(context, record);
-    }
+    if (!context.mounted || result == null) return;
+    final Record updated = creationProvider.record;
+    Provider.of<RecordDetailProvider>(context, listen: false).setCurrentRecord(updated);
+    _refreshParentLists(context, updated);
   }
 
   /// Confirm + delete the current record. On success we pop back to

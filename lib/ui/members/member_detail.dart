@@ -70,8 +70,9 @@ class MemberDetail extends StatelessWidget {
 
   /// Navigate to the news creation form screen to edit the specified [member].
   void _navigateToEditMemberScreen(BuildContext context, Member member) async {
-    // set the member to be edited
-    Provider.of<MemberCreationProvider>(context, listen: false).setMemberToEdit(member);
+    // edit a deep copy (like the profile page does), else the displayed member would show the form values even
+    // when the save failed or was cancelled
+    Provider.of<MemberCreationProvider>(context, listen: false).setMemberToEdit(Member.fromJson(member.toJson()));
 
     // navigate to the member creation form screen
     Navigator.pushNamed(context, '/addEditMember');

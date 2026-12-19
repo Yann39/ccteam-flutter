@@ -63,6 +63,23 @@ class Event {
     this.modifiedBy,
   });
 
+  /// Copy of [event] for the edit form, so the displayed event only changes once the server saved the form.
+  Event.clone(Event event)
+    : id = event.id,
+      title = event.title,
+      description = event.description,
+      startDate = event.startDate,
+      endDate = event.endDate,
+      track = event.track,
+      organizer = event.organizer,
+      price = event.price,
+      participants = event.participants?.toList(),
+      sessions = event.sessions?.toList(),
+      createdOn = event.createdOn,
+      createdBy = event.createdBy,
+      modifiedOn = event.modifiedOn,
+      modifiedBy = event.modifiedBy;
+
   @override
   String toString() {
     return """{

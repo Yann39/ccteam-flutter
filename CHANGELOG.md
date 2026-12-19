@@ -4,6 +4,7 @@ in progress
 
 - Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events, members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
 - Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
+- Fixed the event, member, lap record and bike pages showing values that were not saved, after a failed save or after cancelling the edit form (for instance a bike brand picked then cancelled)
 
 # 1.3.3
 

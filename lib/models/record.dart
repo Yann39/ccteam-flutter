@@ -52,6 +52,20 @@ class Record {
     this.modifiedOn,
   });
 
+  /// Copy of [record] for the edit form, so the displayed record only changes once the server saved the form.
+  Record.clone(Record record)
+    : id = record.id,
+      track = record.track,
+      member = record.member,
+      bike = record.bike,
+      lapTime = record.lapTime,
+      recordDate = record.recordDate,
+      conditions = record.conditions,
+      comments = record.comments,
+      isPublic = record.isPublic,
+      createdOn = record.createdOn,
+      modifiedOn = record.modifiedOn;
+
   @override
   String toString() {
     return """{
