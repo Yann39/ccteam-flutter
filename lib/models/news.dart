@@ -52,7 +52,7 @@ class News {
         this.catchLine = news.catchLine,
         this.content = news.content,
         this.newsDate = news.newsDate,
-        this.likedNews = news.likedNews ?? List.of(news.likedNews!),
+        this.likedNews = news.likedNews?.toList(),
         this.createdOn = news.createdOn,
         this.createdBy = news.createdBy,
         this.modifiedOn = news.modifiedOn,

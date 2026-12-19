@@ -6,6 +6,7 @@ in progress
 - Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
 - Fixed the event, member, lap record and bike pages showing values that were not saved, after a failed save or after cancelling the edit form (for instance a bike brand picked then cancelled)
 - Fixed a double tap on the save button of the bike and member forms sending the form twice
+- Fixed a possible crash when opening the edit form of a news item
 
 # 1.3.3
 
