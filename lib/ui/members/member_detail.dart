@@ -123,6 +123,8 @@ class MemberDetail extends StatelessWidget {
                 if (!deleted) return;
                 // remove member from the members list
                 memberListProvider.removeMemberFromList(memberToDelete);
+                // back to the previous page, this one has no member to show anymore
+                if (context.mounted) Navigator.pop(context);
               });
             },
             child: Text(AppString.confirm),

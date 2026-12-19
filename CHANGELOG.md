@@ -3,6 +3,7 @@
 in progress
 
 - Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events, members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
+- Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
 
 # 1.3.3
 
