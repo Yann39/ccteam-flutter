@@ -116,12 +116,13 @@ class MemberDetail extends StatelessWidget {
               );
               final MemberListProvider memberListProvider = Provider.of<MemberListProvider>(context, listen: false);
               final Member memberToDelete = memberDetailProvider.currentMember!;
-              // delete member
-              memberDetailProvider.deleteMember(memberToDelete).then((value) {
+              // close this dialog
+              Navigator.pop(context);
+              // delete member, on failure stay on the page (the error is already displayed)
+              memberDetailProvider.deleteMember(memberToDelete).then((bool deleted) {
+                if (!deleted) return;
                 // remove member from the members list
                 memberListProvider.removeMemberFromList(memberToDelete);
-                // close this dialog
-                Navigator.pop(context);
               });
             },
             child: Text(AppString.confirm),

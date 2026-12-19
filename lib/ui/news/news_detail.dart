@@ -93,13 +93,15 @@ class NewsDetail extends StatelessWidget {
               final NewsDetailProvider newsDetailProvider = Provider.of<NewsDetailProvider>(context, listen: false);
               final NewsListProvider newsListProvider = Provider.of<NewsListProvider>(context, listen: false);
               final News newsToDelete = newsDetailProvider.currentNews!;
-              // delete news
-              newsDetailProvider.deleteNews(newsToDelete).then((value) {
+              // close this dialog
+              Navigator.pop(context);
+              // delete news, on failure stay on the page (the error is already displayed)
+              newsDetailProvider.deleteNews(newsToDelete).then((bool deleted) {
+                if (!deleted) return;
                 // remove news from the news list
                 newsListProvider.removeNewsFromList(newsToDelete);
-                // back to news list (need to pop 2 times)
-                Navigator.pop(context);
-                Navigator.pop(context);
+                // back to news list
+                if (context.mounted) Navigator.pop(context);
               });
             },
             child: Text(AppString.confirm),

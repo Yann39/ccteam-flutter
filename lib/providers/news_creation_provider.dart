@@ -67,21 +67,24 @@ class NewsCreationProvider extends ChangeNotifier {
     _updateStatus(LoadingStatus.loaded);
   }
 
-  /// Create the current news being edited.
-  Future<void> createNews() async {
+  /// Create the current news being edited. Returns the created news, or null if the creation failed.
+  Future<News?> createNews() async {
     _updateStatus(LoadingStatus.loading);
     _news.createdBy = _loginProvider.loggedMember;
 
-    await _newsService.createNews(_news).then((value) async {
+    return _newsService.createNews(_news).then<News?>((value) async {
       _log.fine("News created successfully");
       _news = value;
       _updateStatus(LoadingStatus.loaded);
       _messageProvider.setMessage(AppString.newsCreated, MessageType.SUCCESS);
+      return value;
     }, onError: (error) {
       _log.severe("Error when creating news ($error)");
       _messageProvider.setMessage(AppString.newsCreationFailed, MessageType.ERROR);
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open with the entered values
+      _updateStatus(LoadingStatus.loaded);
+      return null;
     });
   }
 
@@ -101,7 +104,8 @@ class NewsCreationProvider extends ChangeNotifier {
       _log.severe("Error when updating news ($error)");
       _messageProvider.setMessage(AppString.newsUpdateFailed, MessageType.ERROR);
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open with the entered values
+      _updateStatus(LoadingStatus.loaded);
       return null;
     }
   }

@@ -143,8 +143,9 @@ class _BikeDetailState extends State<BikeDetail> with SingleTickerProviderStateM
               child: Text(AppString.confirm),
               onPressed: () {
                 Navigator.of(dialogContext).pop();
-                bikeListProvider.deleteBike(bike).then((value) {
-                  if (!context.mounted) return;
+                bikeListProvider.deleteBike(bike).then((bool deleted) {
+                  // on failure stay on the page, the error is already displayed
+                  if (!deleted || !context.mounted) return;
                   Navigator.pop(context);
                 });
               },

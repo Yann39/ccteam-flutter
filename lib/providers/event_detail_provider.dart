@@ -99,9 +99,9 @@ class EventDetailProvider extends ChangeNotifier {
         );
   }
 
-  /// Delete the specified [event].
-  Future<void> deleteEvent(Event event) async {
-    await _eventsService
+  /// Delete the specified [event]. Returns whether the server deleted it.
+  Future<bool> deleteEvent(Event event) async {
+    return _eventsService
         .deleteEvent(event)
         .then(
           (value) async {
@@ -117,12 +117,14 @@ class EventDetailProvider extends ChangeNotifier {
             if (memberId != null && (event.participants?.any((p) => p.member?.id == memberId) ?? false)) {
               await _loginProvider.refreshLoggedMember();
             }
+            return true;
           },
           onError: (error) {
             _log.warning("Failed to delete event ($error)");
             _messageProvider.setMessage(AppString.eventDeletionFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
             _notifyListeners();
+            return false;
           },
         );
   }

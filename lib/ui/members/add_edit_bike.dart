@@ -149,12 +149,14 @@ class _AddEditBikeState extends State<AddEditBike> {
   void _submit() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
+      final bool saved;
       if (_isEditing) {
-        await _bikeListProvider.updateBike(_bike);
+        saved = await _bikeListProvider.updateBike(_bike);
       } else {
-        await _bikeListProvider.addBike(_bike);
+        saved = await _bikeListProvider.addBike(_bike);
       }
-      Navigator.of(context).pop();
+      // on failure stay on the form, the error is already displayed
+      if (saved && mounted) Navigator.of(context).pop();
     }
   }
 

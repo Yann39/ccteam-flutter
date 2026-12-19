@@ -81,10 +81,10 @@ class MemberCreationProvider extends ChangeNotifier {
     _notifyListeners();
   }
 
-  /// Create the current member being edited.
-  Future<void> createMember() async {
+  /// Create the current member being edited. Returns whether the server created it.
+  Future<bool> createMember() async {
     _updateStatus(LoadingStatus.loading);
-    await _membersService
+    return _membersService
         .createMember(_currentMember)
         .then(
           (value) async {
@@ -92,20 +92,22 @@ class MemberCreationProvider extends ChangeNotifier {
             _currentMember = value;
             _updateStatus(LoadingStatus.loaded);
             _messageProvider.setMessage(AppString.memberCreated, MessageType.SUCCESS);
+            return true;
           },
           onError: (error) {
             _log.warning("Error when creating member ($error)");
             _messageProvider.setMessage(AppString.memberCreationFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
             _updateStatus(LoadingStatus.notLoaded);
+            return false;
           },
         );
   }
 
-  /// Create the current member being edited.
-  Future<void> updateMember() async {
+  /// Update the current member being edited. Returns whether the server updated it.
+  Future<bool> updateMember() async {
     _updateStatus(LoadingStatus.loading);
-    await _membersService
+    return _membersService
         .updateMember(_currentMember)
         .then(
           (value) {
@@ -113,6 +115,7 @@ class MemberCreationProvider extends ChangeNotifier {
             _currentMember = value;
             _updateStatus(LoadingStatus.loaded);
             _messageProvider.setMessage(AppString.memberUpdated, MessageType.SUCCESS);
+            return true;
           },
           onError: (error) {
             // todo here we should reload the member as it has not been updated in db ?
@@ -120,6 +123,7 @@ class MemberCreationProvider extends ChangeNotifier {
             _messageProvider.setMessage(AppString.memberUpdateFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
             _updateStatus(LoadingStatus.notLoaded);
+            return false;
           },
         );
   }

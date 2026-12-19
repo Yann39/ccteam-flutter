@@ -68,10 +68,10 @@ class EventCreationProvider extends ChangeNotifier {
     _updateStatus(LoadingStatus.loaded);
   }
 
-  /// Create the current event being edited.
-  Future<void> createEvent() async {
+  /// Create the current event being edited. Returns whether the server created it.
+  Future<bool> createEvent() async {
     _updateStatus(LoadingStatus.loading);
-    await _eventsService
+    return _eventsService
         .createEvent(_event)
         .then(
           (value) async {
@@ -79,20 +79,23 @@ class EventCreationProvider extends ChangeNotifier {
             _event = value;
             _updateStatus(LoadingStatus.loaded);
             _messageProvider.setMessage(AppString.eventCreated, MessageType.SUCCESS);
+            return true;
           },
           onError: (error) {
             _log.warning("Error when creating event ($error)");
             _messageProvider.setMessage(AppString.eventCreationFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-            _updateStatus(LoadingStatus.notLoaded);
+            // the form stays open with the entered values
+            _updateStatus(LoadingStatus.loaded);
+            return false;
           },
         );
   }
 
-  /// Update the current event being edited.
-  Future<void> updateEvent() async {
+  /// Update the current event being edited. Returns whether the server updated it.
+  Future<bool> updateEvent() async {
     _updateStatus(LoadingStatus.loading);
-    await _eventsService
+    return _eventsService
         .updateEvent(_event)
         .then(
           (value) async {
@@ -101,13 +104,16 @@ class EventCreationProvider extends ChangeNotifier {
             _updateStatus(LoadingStatus.loaded);
             _messageProvider.setMessage(AppString.eventUpdated, MessageType.SUCCESS);
             await _refreshLoggedMemberIfParticipant(value);
+            return true;
           },
           onError: (error) {
             // todo here we should reload the original event as it has not been updated in db ?
             _log.warning("Error when updating event ($error)");
             _messageProvider.setMessage(AppString.eventUpdateFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-            _updateStatus(LoadingStatus.notLoaded);
+            // the form stays open with the entered values
+            _updateStatus(LoadingStatus.loaded);
+            return false;
           },
         );
   }

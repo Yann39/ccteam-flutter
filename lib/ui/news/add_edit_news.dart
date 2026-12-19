@@ -110,16 +110,17 @@ class _AddEditNewsState extends State<AddEditNews> {
     final NewsListProvider _newsListProvider = Provider.of<NewsListProvider>(context, listen: false);
     final NewsDetailProvider _newsDetailProvider = Provider.of<NewsDetailProvider>(context, listen: false);
 
-    // submit data to backend, if id is set this is an update, else a creation
+    // submit data to backend, if id is set this is an update, else a creation.
+    // On failure stay on the form, the error is already displayed.
     if (news.id != null) {
       final News? updated = await _newsCreationProvider.updateNews();
-      if (updated != null) {
-        _newsListProvider.updateNewsInList(_newsCreationProvider.news);
-        _newsDetailProvider.setCurrentNews(updated);
-      }
+      if (updated == null) return;
+      _newsListProvider.updateNewsInList(updated);
+      _newsDetailProvider.setCurrentNews(updated);
     } else {
-      await _newsCreationProvider.createNews();
-      _newsListProvider.addNewsInList(_newsCreationProvider.news);
+      final News? created = await _newsCreationProvider.createNews();
+      if (created == null) return;
+      _newsListProvider.addNewsInList(created);
     }
     if (!mounted) return;
     Navigator.pop(context);

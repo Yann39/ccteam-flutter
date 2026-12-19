@@ -81,8 +81,8 @@ class BikeListProvider extends ChangeNotifier {
     }
   }
 
-  /// Add a new [bike] for the current user.
-  Future<void> addBike(Bike bike) async {
+  /// Add a new [bike] for the current user. Returns whether the server saved it.
+  Future<bool> addBike(Bike bike) async {
     _updateStatus(LoadingStatus.loading);
     try {
       final int memberId = _loginProvider.loggedMember!.id!;
@@ -94,16 +94,18 @@ class BikeListProvider extends ChangeNotifier {
       // refresh the logged member so listeners bound to LoginProvider
       // (notably the home stats panel) rebuild with the new bike count
       await _loginProvider.refreshLoggedMember();
+      return true;
     } catch (e) {
       _log.severe("Error adding bike: $e");
       _messageProvider.setMessage(AppString.error, MessageType.ERROR);
       AppUtils.handleServiceException(e, _messageProvider, _loginProvider);
       _updateStatus(LoadingStatus.loaded);
+      return false;
     }
   }
 
-  /// Update the specified [bike].
-  Future<void> updateBike(Bike bike) async {
+  /// Update the specified [bike]. Returns whether the server saved it.
+  Future<bool> updateBike(Bike bike) async {
     _updateStatus(LoadingStatus.loading);
     try {
       final Bike updatedBike = await _bikesService.updateBike(bike);
@@ -115,11 +117,13 @@ class BikeListProvider extends ChangeNotifier {
       _messageProvider.setMessage(AppString.bikeUpdated, MessageType.SUCCESS);
       _updateStatus(LoadingStatus.loaded);
       await _loginProvider.refreshLoggedMember();
+      return true;
     } catch (e) {
       _log.severe("Error updating bike: $e");
       _messageProvider.setMessage(AppString.error, MessageType.ERROR);
       AppUtils.handleServiceException(e, _messageProvider, _loginProvider);
       _updateStatus(LoadingStatus.loaded);
+      return false;
     }
   }
 
@@ -159,8 +163,8 @@ class BikeListProvider extends ChangeNotifier {
     }
   }
 
-  /// Delete the specified [bike].
-  Future<void> deleteBike(Bike bike) async {
+  /// Delete the specified [bike]. Returns whether the server deleted it.
+  Future<bool> deleteBike(Bike bike) async {
     _updateStatus(LoadingStatus.loading);
     try {
       await _bikesService.deleteBike(bike.id!);
@@ -169,11 +173,13 @@ class BikeListProvider extends ChangeNotifier {
       _messageProvider.setMessage(AppString.bikeDeleted, MessageType.SUCCESS);
       _updateStatus(LoadingStatus.loaded);
       await _loginProvider.refreshLoggedMember();
+      return true;
     } catch (e) {
       _log.severe("Error deleting bike: $e");
       _messageProvider.setMessage(AppString.error, MessageType.ERROR);
       AppUtils.handleServiceException(e, _messageProvider, _loginProvider);
       _updateStatus(LoadingStatus.loaded);
+      return false;
     }
   }
 

@@ -97,10 +97,10 @@ class RecordCreationProvider extends ChangeNotifier {
     _notifyListeners();
   }
 
-  /// Create the current record being edited.
-  Future<void> createRecord() async {
+  /// Create the current record being edited. Returns whether the server created it.
+  Future<bool> createRecord() async {
     _updateStatus(LoadingStatus.loading);
-    await _recordsService
+    return _recordsService
         .createRecord(_record)
         .then(
           (value) async {
@@ -108,20 +108,23 @@ class RecordCreationProvider extends ChangeNotifier {
             //_record = value;
             _updateStatus(LoadingStatus.loaded);
             _messageProvider.setMessage(AppString.recordCreated, MessageType.SUCCESS);
+            return true;
           },
           onError: (error) {
             _log.warning("Error when creating record ($error)");
             _messageProvider.setMessage(AppString.recordCreationFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-            _updateStatus(LoadingStatus.notLoaded);
+            // the form stays open with the entered values
+            _updateStatus(LoadingStatus.loaded);
+            return false;
           },
         );
   }
 
-  /// Update the current record being edited.
-  Future<void> updateRecord() async {
+  /// Update the current record being edited. Returns whether the server updated it.
+  Future<bool> updateRecord() async {
     _updateStatus(LoadingStatus.loading);
-    await _recordsService
+    return _recordsService
         .updateRecord(_record)
         .then(
           (value) {
@@ -129,13 +132,16 @@ class RecordCreationProvider extends ChangeNotifier {
             //_record = value;
             _updateStatus(LoadingStatus.loaded);
             _messageProvider.setMessage(AppString.recordUpdated, MessageType.SUCCESS);
+            return true;
           },
           onError: (error) {
             // todo here we should reload the original record as it has not been updated in db ?
             _log.warning("Error when updating record ($error)");
             _messageProvider.setMessage(AppString.recordUpdateFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-            _updateStatus(LoadingStatus.notLoaded);
+            // the form stays open with the entered values
+            _updateStatus(LoadingStatus.loaded);
+            return false;
           },
         );
   }

@@ -217,23 +217,28 @@ class _AddEditEventState extends State<AddEditEvent> {
       // submit data to backend, if id is set this is an update, else a creation
       if (!isCreation) {
         event.modifiedBy = _loginProvider.loggedMember;
-        _eventCreationProvider.updateEvent().then((value) async {
+        _eventCreationProvider.updateEvent().then((bool updated) async {
+          // on failure stay on the form, the error is already displayed
+          if (!updated) return;
           if (sessionsChanged) {
             await _eventCreationProvider.setEventSessions(_sessionGroups);
           }
           // update event in related UIs
           _eventListProvider.updateEventInList(_eventCreationProvider.event);
           _eventDetailProvider.setCurrentEvent(_eventCreationProvider.event);
+          if (mounted) Navigator.pop(context);
         });
       } else {
         event.createdBy = _loginProvider.loggedMember;
-        _eventCreationProvider.createEvent().then((value) async {
+        _eventCreationProvider.createEvent().then((bool created) async {
+          // on failure stay on the form, the error is already displayed
+          if (!created) return;
           // always sent on creation, that is how the default schedule gets persisted
           await _eventCreationProvider.setEventSessions(_sessionGroups);
           _eventListProvider.addEventInList(_eventCreationProvider.event);
+          if (mounted) Navigator.pop(context);
         });
       }
-      Navigator.pop(context);
     }
   }
 

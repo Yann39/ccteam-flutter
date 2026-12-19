@@ -67,35 +67,43 @@ class TrackCreationProvider extends ChangeNotifier {
 
   /// Persist the in-progress track as a new row via the GraphQL
   /// mutation. On success the entity is replaced by the server
-  /// response (so the caller picks up the assigned id).
-  Future<void> createTrack() async {
+  /// response (so the caller picks up the assigned id). Returns whether the
+  /// server created it.
+  Future<bool> createTrack() async {
     _updateStatus(LoadingStatus.loading);
     try {
       _track = await _tracksService.createTrack(_track);
       _log.fine("Track created successfully: ${_track.name}");
       _updateStatus(LoadingStatus.loaded);
       _messageProvider.setMessage(AppString.trackCreated, MessageType.SUCCESS);
+      return true;
     } catch (error) {
       _log.warning("Error when creating track ($error)");
       _messageProvider.setMessage(AppString.trackCreationFailed, MessageType.ERROR);
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open with the entered values
+      _updateStatus(LoadingStatus.loaded);
+      return false;
     }
   }
 
-  /// Persist the in-progress track changes via the GraphQL mutation.
-  Future<void> updateTrack() async {
+  /// Persist the in-progress track changes via the GraphQL mutation. Returns
+  /// whether the server updated it.
+  Future<bool> updateTrack() async {
     _updateStatus(LoadingStatus.loading);
     try {
       _track = await _tracksService.updateTrack(_track);
       _log.fine("Track successfully updated: ${_track.name}");
       _updateStatus(LoadingStatus.loaded);
       _messageProvider.setMessage(AppString.trackUpdated, MessageType.SUCCESS);
+      return true;
     } catch (error) {
       _log.warning("Error when updating track ($error)");
       _messageProvider.setMessage(AppString.trackUpdateFailed, MessageType.ERROR);
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open with the entered values
+      _updateStatus(LoadingStatus.loaded);
+      return false;
     }
   }
 
@@ -113,7 +121,8 @@ class TrackCreationProvider extends ChangeNotifier {
       _log.warning("Error when deleting track ($error)");
       _messageProvider.setMessage(AppString.trackDeletionFailed, MessageType.ERROR);
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open
+      _updateStatus(LoadingStatus.loaded);
       rethrow;
     }
   }

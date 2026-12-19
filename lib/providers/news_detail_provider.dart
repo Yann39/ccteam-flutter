@@ -111,9 +111,9 @@ class NewsDetailProvider extends ChangeNotifier {
     });
   }
 
-  /// Delete the specified [news].
-  Future<void> deleteNews(News news) async {
-    await _newsService.deleteNews(news).then((value) {
+  /// Delete the specified [news]. Returns whether the server deleted it.
+  Future<bool> deleteNews(News news) async {
+    return _newsService.deleteNews(news).then((value) {
       _log.fine("News deleted successfully : ${news.title}");
       // this shouldn't be a problem to not set _currentNews to null but keep the deleted news,
       // because _currentNews is initialized before each display of the NewsDetail view,
@@ -121,11 +121,13 @@ class NewsDetailProvider extends ChangeNotifier {
        _currentNews = value;
       _messageProvider.setMessage(AppString.newsDeleted, MessageType.SUCCESS);
       _notifyListeners();
+      return true;
     }, onError: (error) {
       _log.warning("Failed to delete news ($error)");
       _messageProvider.setMessage(AppString.newsDeletionFailed, MessageType.ERROR);
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
       _notifyListeners();
+      return false;
     });
   }
 

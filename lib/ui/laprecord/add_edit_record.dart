@@ -112,25 +112,17 @@ class _AddEditRecordState extends State<AddEditRecord> {
 
       // submit data to backend, if id is set this is an update, else a creation
       if (Provider.of<RecordCreationProvider>(context, listen: false).record.id != null) {
-        // update the news go back with a message, the result is awaited in caller
-        Provider.of<RecordCreationProvider>(context, listen: false).updateRecord().then(
-          (value) {
-            Navigator.pop(context, AppString.recordUpdated);
-          },
-          onError: (error) {
-            Navigator.pop(context, AppString.recordUpdateFailed);
-          },
-        );
+        // update the record and go back with a message, the result is awaited in caller.
+        // On failure stay on the form, the error is already displayed.
+        Provider.of<RecordCreationProvider>(context, listen: false).updateRecord().then((bool updated) {
+          if (updated && mounted) Navigator.pop(context, AppString.recordUpdated);
+        });
       } else {
-        // create the record go back with a message, the result is awaited in caller
-        Provider.of<RecordCreationProvider>(context, listen: false).createRecord().then(
-          (value) {
-            Navigator.pop(context, AppString.recordCreated);
-          },
-          onError: (error) {
-            Navigator.pop(context, AppString.recordCreationFailed);
-          },
-        );
+        // create the record and go back with a message, the result is awaited in caller.
+        // On failure stay on the form, the error is already displayed.
+        Provider.of<RecordCreationProvider>(context, listen: false).createRecord().then((bool created) {
+          if (created && mounted) Navigator.pop(context, AppString.recordCreated);
+        });
       }
     }
   }

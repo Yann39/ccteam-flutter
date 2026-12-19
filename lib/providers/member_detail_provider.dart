@@ -139,9 +139,9 @@ class MemberDetailProvider extends ChangeNotifier {
     }
   }
 
-  /// Delete the specified [member].
-  Future<void> deleteMember(Member member) async {
-    await _membersService
+  /// Delete the specified [member]. Returns whether the server deleted it.
+  Future<bool> deleteMember(Member member) async {
+    return _membersService
         .deleteMember(member)
         .then(
           (value) {
@@ -150,12 +150,14 @@ class MemberDetailProvider extends ChangeNotifier {
             _complete = false;
             _messageProvider.setMessage(AppString.memberDeleted, MessageType.SUCCESS);
             _notifyListeners();
+            return true;
           },
           onError: (error) {
             _log.warning("Failed to delete member ($error)");
             _messageProvider.setMessage(AppString.memberDeletionFailed, MessageType.ERROR);
             AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
             _notifyListeners();
+            return false;
           },
         );
   }

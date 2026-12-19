@@ -79,12 +79,13 @@ class _AddEditTrackState extends State<AddEditTrack> {
     final CircuitDetailProvider _circuitDetailProvider = Provider.of<CircuitDetailProvider>(context, listen: false);
     final CircuitListProvider _circuitListProvider = Provider.of<CircuitListProvider>(context, listen: false);
 
+    // on failure stay on the form, the error is already displayed
     if (track.id != null) {
-      await _creationProvider.updateTrack();
+      if (!await _creationProvider.updateTrack()) return;
       _listProvider.updateTrackInList(_creationProvider.track);
       _detailProvider.setCurrentTrack(_creationProvider.track);
     } else {
-      await _creationProvider.createTrack();
+      if (!await _creationProvider.createTrack()) return;
       _listProvider.addTrackInList(_creationProvider.track);
     }
 

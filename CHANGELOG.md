@@ -1,3 +1,9 @@
+# 1.3.4
+
+in progress
+
+- Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events, members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
+
 # 1.3.3
 
 2026-12-14

@@ -151,12 +151,15 @@ class EventDetail extends StatelessWidget {
               final EventListProvider eventListProvider = Provider.of<EventListProvider>(context, listen: false);
               // delete event
               final Event eventToDelete = eventDetailProvider.currentEvent;
-              eventDetailProvider.deleteEvent(eventToDelete).then((value) {
+              // close this dialog
+              Navigator.pop(context);
+              // on failure stay on the page (the error is already displayed)
+              eventDetailProvider.deleteEvent(eventToDelete).then((bool deleted) {
+                if (!deleted) return;
                 // remove event from the event list
                 eventListProvider.removeEventFromList(eventToDelete);
-                // back to event list (need to pop 2 times)
-                Navigator.pop(context);
-                Navigator.pop(context);
+                // back to event list
+                if (context.mounted) Navigator.pop(context);
               });
             },
             child: Text(AppString.confirm),

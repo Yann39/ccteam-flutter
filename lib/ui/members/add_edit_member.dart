@@ -105,9 +105,10 @@ class _AddEditMemberState extends State<AddEditMember> {
 
     final bool boardRoleChanged = _selectedBoardRole != _initialBoardRole;
 
-    // submit data to backend, if id is set this is an update, else a creation
+    // submit data to backend, if id is set this is an update, else a creation.
+    // On failure stay on the form, the error is already displayed.
     if (memberCreationProvider.currentMember.id != null) {
-      await memberCreationProvider.updateMember();
+      if (!await memberCreationProvider.updateMember()) return;
       // board role is persisted via a dedicated mutation, only call it if the value actually changed
       if (boardRoleChanged) {
         await memberCreationProvider.setBoardRole(_selectedBoardRole);
@@ -122,7 +123,7 @@ class _AddEditMemberState extends State<AddEditMember> {
       // keep LoginProvider in sync when the user edits their own profile so the drawer header (and anything else bound to loggedMember) reflects the new avatar / fields immediately
       _loginProvider.updateLoggedMember(memberCreationProvider.currentMember);
     } else {
-      await memberCreationProvider.createMember();
+      if (!await memberCreationProvider.createMember()) return;
       // when creating a new member, optionally apply the chosen board role right after creation
       if (_selectedBoardRole != null) {
         await memberCreationProvider.setBoardRole(_selectedBoardRole);

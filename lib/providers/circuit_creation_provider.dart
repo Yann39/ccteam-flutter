@@ -63,7 +63,8 @@ class CircuitCreationProvider extends ChangeNotifier {
   }
 
   /// Persist the in-progress circuit as a new row via the GraphQL mutation.
-  Future<void> createCircuit() async {
+  /// Returns whether the server created it.
+  Future<bool> createCircuit() async {
     _updateStatus(LoadingStatus.loading);
     try {
       _circuit = await _circuitsService.createCircuit(_circuit);
@@ -73,6 +74,7 @@ class CircuitCreationProvider extends ChangeNotifier {
         AppString.circuitCreated,
         MessageType.SUCCESS,
       );
+      return true;
     } catch (error) {
       _log.warning("Error when creating circuit ($error)");
       _messageProvider.setMessage(
@@ -80,12 +82,15 @@ class CircuitCreationProvider extends ChangeNotifier {
         MessageType.ERROR,
       );
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open with the entered values
+      _updateStatus(LoadingStatus.loaded);
+      return false;
     }
   }
 
   /// Persist the in-progress circuit changes via the GraphQL mutation.
-  Future<void> updateCircuit() async {
+  /// Returns whether the server updated it.
+  Future<bool> updateCircuit() async {
     _updateStatus(LoadingStatus.loading);
     try {
       _circuit = await _circuitsService.updateCircuit(_circuit);
@@ -95,6 +100,7 @@ class CircuitCreationProvider extends ChangeNotifier {
         AppString.circuitUpdated,
         MessageType.SUCCESS,
       );
+      return true;
     } catch (error) {
       _log.warning("Error when updating circuit ($error)");
       _messageProvider.setMessage(
@@ -102,7 +108,9 @@ class CircuitCreationProvider extends ChangeNotifier {
         MessageType.ERROR,
       );
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open with the entered values
+      _updateStatus(LoadingStatus.loaded);
+      return false;
     }
   }
 
@@ -126,7 +134,8 @@ class CircuitCreationProvider extends ChangeNotifier {
         MessageType.ERROR,
       );
       AppUtils.handleServiceException(error, _messageProvider, _loginProvider);
-      _updateStatus(LoadingStatus.notLoaded);
+      // the form stays open
+      _updateStatus(LoadingStatus.loaded);
       rethrow;
     }
   }

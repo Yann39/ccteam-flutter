@@ -90,12 +90,13 @@ class _AddEditCircuitState extends State<AddEditCircuit> {
     final CircuitDetailProvider _detailProvider =
         Provider.of<CircuitDetailProvider>(context, listen: false);
 
+    // on failure stay on the form, the error is already displayed
     if (circuit.id != null) {
-      await _creationProvider.updateCircuit();
+      if (!await _creationProvider.updateCircuit()) return;
       _listProvider.updateCircuitInList(_creationProvider.circuit);
       _detailProvider.setCurrentCircuit(_creationProvider.circuit);
     } else {
-      await _creationProvider.createCircuit();
+      if (!await _creationProvider.createCircuit()) return;
       _listProvider.addCircuitInList(_creationProvider.circuit);
     }
     if (mounted) Navigator.pop(context);
