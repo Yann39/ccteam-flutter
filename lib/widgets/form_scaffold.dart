@@ -17,6 +17,8 @@
  * along with CCTeam. If not, see <http://www.gnu.org/licenses/>.
  */
 
+import 'package:ccteam/utils/app_environment.dart';
+import 'package:ccteam/utils/app_utils.dart';
 import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/custom_decorations.dart';
 import 'package:ccteam/utils/enums.dart';
@@ -53,6 +55,10 @@ import 'package:flutter/material.dart';
 /// coloured strip — anything that should not be indented like a form
 /// field. The header sits inside the same scrollable area, so it
 /// scrolls with the fields when the keyboard opens.
+///
+/// In the demo, the form can be filled and validated, but [onSave] and
+/// [onDelete] are not called: the user is told that the action is not
+/// available in the demo.
 class FormScaffold extends StatelessWidget {
   const FormScaffold({
     Key? key,
@@ -75,10 +81,25 @@ class FormScaffold extends StatelessWidget {
   final LoadingStatus loadingStatus;
   final Widget? header;
 
+  /// Save, or in the demo only validate the fields and tell that saving is not available.
+  void _save(BuildContext context) {
+    if (!AppEnvironment.isDemo) {
+      onSave();
+    } else if (formKey.currentState?.validate() ?? true) {
+      AppUtils.refuseInDemo(context);
+    }
+  }
+
+  void _delete(BuildContext context) {
+    if (!AppUtils.refuseInDemo(context)) {
+      onDelete!();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<Widget> appBarActions = <Widget>[
-      if (onDelete != null) IconButton(icon: const Icon(Icons.delete), onPressed: onDelete),
+      if (onDelete != null) IconButton(icon: const Icon(Icons.delete), onPressed: () => _delete(context)),
     ];
 
     final Widget formBody = header == null
@@ -119,7 +140,10 @@ class FormScaffold extends StatelessWidget {
                 top: false,
                 left: false,
                 right: false,
-                child: SaveCancelBar(saveFunction: onSave, cancelFunction: onCancel ?? () => Navigator.pop(context)),
+                child: SaveCancelBar(
+                  saveFunction: () => _save(context),
+                  cancelFunction: onCancel ?? () => Navigator.pop(context),
+                ),
               ),
             ],
           ),

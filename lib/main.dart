@@ -325,6 +325,17 @@ class CCTeamApp extends StatelessWidget {
         navigatorKey: navigatorKey,
         scaffoldMessengerKey: scaffoldMessengerKey,
         title: AppString.applicationTitle,
+        // corner ribbon on every page while the app runs the demo (it does not catch the taps)
+        builder: (BuildContext context, Widget? child) => Consumer<LoginProvider>(
+          builder: (BuildContext context, LoginProvider loginProvider, Widget? _) => loginProvider.isDemo
+              ? Banner(
+                  message: AppString.memberRoleDemo.toUpperCase(),
+                  location: BannerLocation.topEnd,
+                  color: Colors.orange[800]!,
+                  child: child!,
+                )
+              : child!,
+        ),
         initialRoute: '/',
         routes: {
           '/imageCrop': (context) => ImageCrop(),

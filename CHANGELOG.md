@@ -1,10 +1,12 @@
-# 1.3.4
+# 1.4.0
 
 in progress
 
+- Added a "Try the demo" button on the login screen, opening a read-only demo with fictitious data, without e-mail
+  nor passcode (only when the app is built with `DEMO_API_BASE_URL`)
 - Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events, members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
 - Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
-- Fixed the event, member, lap record and bike pages showing values that were not saved, after a failed save or after cancelling the edit form (for instance a bike brand picked then cancelled)
+- Fixed the event, member, lap record and bike pages showing the entered values when the save failed, and the brand of a bike or the bike of a lap record picked in a cancelled edit
 - Fixed a double tap on the save button of the bike and member forms sending the form twice
 - Fixed a possible crash when opening the edit form of a news item
 

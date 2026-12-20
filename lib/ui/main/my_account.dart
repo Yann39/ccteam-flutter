@@ -189,8 +189,9 @@ class _MyAccountState extends State<MyAccount> {
   Widget _buildRoleBadges(Member member) {
     final bool isMember = member.role == MemberRole.ROLE_MEMBER;
     final bool isAdmin = member.role == MemberRole.ROLE_ADMIN;
+    final bool isDemo = member.role == MemberRole.ROLE_DEMO;
     final BoardRole? boardRole = member.boardRole;
-    if (!isMember && !isAdmin && boardRole == null) return const SizedBox.shrink();
+    if (!isMember && !isAdmin && !isDemo && boardRole == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 8.0),
       child: Wrap(
@@ -199,6 +200,7 @@ class _MyAccountState extends State<MyAccount> {
         children: <Widget>[
           if (isMember) _buildBadge(icon: Icons.verified_user, label: AppString.member, color: Colors.green[700]!),
           if (isAdmin) _buildBadge(icon: Icons.security, label: AppString.memberRoleAdmin, color: Colors.red[400]!),
+          if (isDemo) _buildBadge(icon: Icons.visibility, label: AppString.memberRoleDemo, color: Colors.orange[800]!),
           if (boardRole != null)
             _buildBadge(icon: Icons.workspace_premium, label: boardRole.labelFr, color: Colors.amber[700]!),
         ],

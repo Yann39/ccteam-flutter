@@ -32,6 +32,7 @@ import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/providers/member_detail_provider.dart';
 import 'package:ccteam/providers/message_provider.dart';
 import 'package:ccteam/providers/track_detail_provider.dart';
+import 'package:ccteam/utils/app_utils.dart';
 import 'package:ccteam/utils/custom_decorations.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/enums.dart';
@@ -138,6 +139,8 @@ class EventDetail extends StatelessWidget {
 
   /// Display a confirmation popup when trying to delete an event.
   void _showDeleteEventConfirmation(BuildContext context, String value) {
+    // the demo refuses deletions, stop before the confirmation (the page would close as if it was deleted)
+    if (AppUtils.refuseInDemo(context)) return;
     showDialog(
       context: context,
       builder: (_) => AlertDialog(

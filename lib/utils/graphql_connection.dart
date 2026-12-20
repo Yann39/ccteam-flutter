@@ -17,6 +17,7 @@
  * along with CCTeam. If not, see <http://www.gnu.org/licenses/>.
  */
 
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
@@ -35,19 +36,28 @@ class GraphQLConnection {
   }
 
   GraphQLConnection._internal() {
-    final HttpLink httpLink = HttpLink(API_BASE_URL + API_GRAPHQL_ENDPOINT);
+    _graphQLClient = _buildClient();
+    _client = ValueNotifier(graphQLClient);
+  }
+
+  GraphQLClient _buildClient() {
+    final HttpLink httpLink = HttpLink(AppEnvironment.apiBaseUrl + API_GRAPHQL_ENDPOINT);
 
     final AuthLink authLink = AuthLink(getToken: () async => 'Bearer $_jwtToken');
 
     final Link link = authLink.concat(httpLink);
 
-    _graphQLClient = GraphQLClient(
+    return GraphQLClient(
       cache: GraphQLCache(store: InMemoryStore()),
       queryRequestTimeout: const Duration(seconds: 10),
       link: link,
     );
+  }
 
-    _client = ValueNotifier(graphQLClient);
+  /// Rebuild the client, with an empty cache, against the current [AppEnvironment.apiBaseUrl].
+  void rebuildClient() {
+    _graphQLClient = _buildClient();
+    _client.value = _graphQLClient;
   }
 
   GraphQLClient get graphQLClient => _graphQLClient;

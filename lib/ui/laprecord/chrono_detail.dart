@@ -26,6 +26,7 @@ import 'package:ccteam/providers/record_creation_provider.dart';
 import 'package:ccteam/providers/record_detail_provider.dart';
 import 'package:ccteam/providers/record_list_provider.dart';
 import 'package:ccteam/providers/track_detail_provider.dart';
+import 'package:ccteam/utils/app_utils.dart';
 import 'package:ccteam/utils/custom_decorations.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/date_utils.dart';
@@ -78,6 +79,8 @@ class _ChronoDetailState extends State<ChronoDetail> {
   /// the "Mes chronos" list (which is the only entry point) and ask
   /// it to refresh so the deleted row disappears.
   void _confirmAndDelete(BuildContext context) {
+    // the demo refuses deletions, stop before the confirmation (the page would close as if it was deleted)
+    if (AppUtils.refuseInDemo(context)) return;
     showDialog(
       context: context,
       builder: (BuildContext dialogContext) {

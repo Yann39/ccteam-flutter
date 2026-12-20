@@ -24,6 +24,7 @@ import 'package:ccteam/models/jwt_response.dart';
 import 'package:ccteam/models/member.dart';
 import 'package:ccteam/providers/message_provider.dart';
 import 'package:ccteam/services/members_service.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/custom_graphql_exception.dart';
 import 'package:ccteam/utils/device_identity.dart';
 import 'package:ccteam/utils/enums.dart';
@@ -32,6 +33,7 @@ import 'package:ccteam/utils/navigator_key.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -133,9 +135,16 @@ class LoginProvider extends ChangeNotifier {
 
   bool get isMember =>
       _loggedMember?.role == MemberRole.ROLE_MEMBER ||
-      _loggedMember?.role == MemberRole.ROLE_ADMIN;
+      _loggedMember?.role == MemberRole.ROLE_ADMIN ||
+      _loggedMember?.role == MemberRole.ROLE_DEMO;
 
-  bool get isAdmin => _loggedMember?.role == MemberRole.ROLE_ADMIN;
+  /// Whether the logged user sees the administration features. The demo
+  /// account does too, so that every screen can be visited (its writes are
+  /// refused by the demo backend).
+  bool get isAdmin => _loggedMember?.role == MemberRole.ROLE_ADMIN || _loggedMember?.role == MemberRole.ROLE_DEMO;
+
+  /// Whether the application runs the public demo (see [loginDemo]).
+  bool get isDemo => AppEnvironment.isDemo;
 
   /// Guest member ([MemberRole.ROLE_GUEST]): can see all club content in
   /// read-only, doesn't pay a membership fee and can't participate (no event
@@ -321,6 +330,16 @@ class LoginProvider extends ChangeNotifier {
     final String? _email = _prefs.getString('email');
     final String? _jwt = _prefs.getString('jwt');
 
+    // the app was left in the demo: talk to the demo instance, and simply log in again when there is no session to
+    // restore (the demo account has no passcode)
+    if (_prefs.getBool('demo') ?? false) {
+      AppEnvironment.setDemo(true);
+      if (_email == null || _jwt == null) {
+        await loginDemo();
+        return;
+      }
+    }
+
     // no e-mail found in shared preferences, it means user has to identify
     if (_email == null) {
       _log.info("Email not found in shared preferences");
@@ -363,6 +382,14 @@ class LoginProvider extends ChangeNotifier {
             _log.info(
               "An error occurred while retrieving member from the database : $error",
             );
+            // demo account not found (demo data reset…): log in to the demo again, which falls back to the login page.
+            // An expired token is left to the session-expired flow below, which also logs in to the demo again
+            final bool sessionExpired =
+                error is CustomGraphQlException && (error.code == "token_expired" || error.code == "access_denied");
+            if (AppEnvironment.isDemo && !sessionExpired) {
+              loginDemo();
+              return;
+            }
             if (error is CustomGraphQlException) {
               // JWT token has expired
               if (error.code == "token_expired") {
@@ -1109,6 +1136,60 @@ class LoginProvider extends ChangeNotifier {
         );
   }
 
+  /// Log in as the public demo account, on the demo instance of the backend.
+  ///
+  /// No e-mail, passcode or device verification: the demo instance gives a
+  /// token to anyone, on a database of fictitious data, and refuses every
+  /// write. The session is stored like a regular one (plus a `demo` flag) so
+  /// the app reopens in the demo, until [logoutMember].
+  Future<void> loginDemo() async {
+    _log.info("Logging in to the demo");
+    _setAuthStatus(AuthStatus.Authenticating);
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    try {
+      final http.Response response = await _membersService.demoLogin().timeout(Duration(seconds: 10));
+      if (response.statusCode != 200) {
+        throw Exception("Unexpected demo login response ${response.statusCode}");
+      }
+      final Map<String, dynamic> body = json.decode(response.body);
+      final String jwtToken = JwtResponse.fromJson(body).jwtToken!;
+      final String email = body['email'];
+
+      AppEnvironment.setDemo(true);
+      _jwtToken = jwtToken;
+      GraphQLConnection().jwtToken = jwtToken;
+      final Member member = await _membersService.getMemberByEmail(email).timeout(Duration(seconds: 10));
+
+      await prefs.setBool('demo', true);
+      await prefs.setString('email', email);
+      await prefs.setString('jwt', jwtToken);
+      _loggedMember = member;
+      _setLoginStatus(LoginStatus.EmailStep);
+      _setAuthStatus(AuthStatus.Authenticated);
+    } catch (error) {
+      _log.severe("Error while logging in to the demo ($error)");
+      await _leaveDemo(prefs);
+      _setLoginStatus(LoginStatus.EmailStep);
+      _setAuthStatus(AuthStatus.Unauthenticated);
+      _messageProvider.setMessage(
+        error is TimeoutException ? AppString.errorServerTimeOut : AppString.demoLoginError,
+        MessageType.ERROR,
+      );
+    }
+  }
+
+  /// Forget the demo session and talk to the production instance again.
+  Future<void> _leaveDemo(SharedPreferences prefs) async {
+    await prefs.remove('demo');
+    await prefs.remove('email');
+    await prefs.remove('jwt');
+    _loggedMember = null;
+    _jwtToken = null;
+    GraphQLConnection().jwtToken = null;
+    AppEnvironment.setDemo(false);
+  }
+
   /// Called by the shared OTP screen when the user submits a code. Routes to
   /// the device-verification flow when a new-device login is in progress,
   /// otherwise to the registration e-mail confirmation.
@@ -1174,6 +1255,8 @@ class LoginProvider extends ChangeNotifier {
   /// (device-binding "grandfathering"). Best-effort: silently retried on the
   /// next launch if it fails, and never surfaces an error to the user.
   Future<void> _ensureCurrentDeviceTrusted() async {
+    // the demo account has no device binding (and the demo instance refuses writes)
+    if (AppEnvironment.isDemo) return;
     try {
       if (await DeviceIdentity.isEnrolled()) return;
       final String deviceSecret = await DeviceIdentity.getOrCreateSecret();
@@ -1248,10 +1331,13 @@ class LoginProvider extends ChangeNotifier {
     }
   }
 
-  /// Log out the current member.
+  /// Log out the current member, or leave the demo.
   Future<void> logoutMember() async {
     _log.info("Logging out user ${_loggedMember?.email}");
     final SharedPreferences prefs = await SharedPreferences.getInstance();
+    if (AppEnvironment.isDemo) {
+      await _leaveDemo(prefs);
+    }
     prefs.remove('email');
     _loggedMember = null;
     _jwtToken = null;
@@ -1266,6 +1352,11 @@ class LoginProvider extends ChangeNotifier {
   /// again.
   Future<void> handleSessionExpired() async {
     _log.info("Session expired for user ${_loggedMember?.email}");
+    // the demo account has no passcode, simply log in to the demo again
+    if (AppEnvironment.isDemo) {
+      await loginDemo();
+      return;
+    }
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.remove('jwt');
     _loggedMember = null;

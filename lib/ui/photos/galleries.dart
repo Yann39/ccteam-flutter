@@ -47,6 +47,28 @@ class Galleries extends StatelessWidget {
                 decoration: CustomDecorations.mainContent,
                 child: RestrictedContent(),
               )
+              // the galleries hold the real club photos, not shown in the demo
+              : _loginProvider.isDemo
+              ? Container(
+                decoration: CustomDecorations.mainContent,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Icon(Icons.photo_library_outlined, size: 80, color: Colors.orange[800]),
+                        SizedBox(height: 24),
+                        Text(
+                          AppString.demoGalleriesNotAvailable,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 18, color: Colors.black87, fontWeight: FontWeight.w500),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
               : Container(
                 decoration: CustomDecorations.mainContent,
                 padding: EdgeInsets.all(4.0),

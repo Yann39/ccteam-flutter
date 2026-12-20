@@ -182,6 +182,18 @@ For local emulator with local backend :
 flutter run lib/main.dart --dart-define=API_BASE_URL=http://10.0.2.2:5001/ccteam-gql --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
 ```
 
+To offer the public demo (the _Try the demo_ button on the login screen), also set `DEMO_API_BASE_URL` to the
+demo instance of the backend (see the _Demo instance_ section of the backend README). The button is hidden when
+it is not set :
+
+```bash
+flutter run lib/main.dart --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
+```
+
+The demo account sees every screen, forms included, but nothing is saved: the demo backend refuses every write and
+the app tells the user that the action is not available in the demo. Photo galleries and push notifications are
+disabled in the demo.
+
 To deploy the app in release mode :
 
 ```bash
@@ -216,11 +228,12 @@ This is read by the _build.gradle_ file (drives the Play Store + Android system 
 Build the application bundle :
 
 ```bash
-flutter build appbundle --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
+flutter build appbundle --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
 ```
 
 > [!important]
 > Don't forget to set the API_BASE_URL, LYCHEE_BASE_URL and LYCHEE_ROOT_ALBUM_ID environment variables when building the app for release, otherwise the app won't work properly.
+> `DEMO_API_BASE_URL` is optional, without it the release has no demo.
 
 Then, you can upload the generated AAB file to the Google Play Console and follow the instructions to publish your app.
 

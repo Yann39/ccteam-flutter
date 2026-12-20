@@ -18,6 +18,7 @@
  */
 
 import 'package:ccteam/providers/login_provider.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/string_utils.dart';
 import 'package:ccteam/utils/strings.dart';
@@ -116,6 +117,22 @@ class _EmailFormState extends State<EmailForm> {
       child: Text(AppString.createAccount, style: TextStyle(color: Colors.blue[900])),
     );
 
+    // public read-only demo, straight in without e-mail nor passcode (only when this build knows a demo instance)
+    final _tryDemoButton = OutlinedButton.icon(
+      key: Key('tryDemoButton'),
+      style: OutlinedButton.styleFrom(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        padding: EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 12.0),
+        side: BorderSide(color: Colors.orange[800]!),
+      ),
+      onPressed: () {
+        FocusScope.of(context).unfocus();
+        _loginProvider.loginDemo();
+      },
+      icon: Icon(Icons.play_circle_outline, color: Colors.orange[800]),
+      label: Text(AppString.tryDemo, style: TextStyle(color: Colors.orange[900])),
+    );
+
     return Form(
       autovalidateMode: AutovalidateMode.disabled,
       key: _emailFormKey,
@@ -127,7 +144,11 @@ class _EmailFormState extends State<EmailForm> {
           textAlign: TextAlign.center,
         ),
         body: _emailField,
-        actions: <Widget>[_emailContinueButton, _createAccountButton],
+        actions: <Widget>[
+          _emailContinueButton,
+          _createAccountButton,
+          if (AppEnvironment.isDemoAvailable) ...<Widget>[const SizedBox(height: 16.0), _tryDemoButton],
+        ],
       ),
     );
   }

@@ -94,6 +94,25 @@ class MainDrawer extends StatelessWidget {
                 ),
               ],
             ),
+            if (_loginProvider.isDemo)
+              Container(
+                margin: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 4.0),
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
+                decoration: BoxDecoration(
+                  color: Colors.orange[50]!.withValues(alpha: 0.85),
+                  borderRadius: BorderRadius.circular(8.0),
+                  border: Border.all(color: Colors.orange[800]!),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.visibility, size: 18.0, color: Colors.orange[800]),
+                    const SizedBox(width: 10.0),
+                    Expanded(
+                      child: Text(AppString.demoBanner, style: TextStyle(fontSize: 13.0, color: Colors.black87)),
+                    ),
+                  ],
+                ),
+              ),
             Container(
               child: Column(
                 children: <Widget>[
@@ -159,9 +178,12 @@ class MainDrawer extends StatelessWidget {
                   ),
                   Divider(),
                   ListTile(
-                    leading: Icon(Icons.lock, color: Colors.red[900]),
+                    leading: Icon(_loginProvider.isDemo ? Icons.exit_to_app : Icons.lock, color: Colors.red[900]),
                     trailing: Icon(Icons.arrow_right, color: Colors.black),
-                    title: Text(AppString.disconnect, style: TextStyle(color: Colors.black)),
+                    title: Text(
+                      _loginProvider.isDemo ? AppString.leaveDemo : AppString.disconnect,
+                      style: TextStyle(color: Colors.black),
+                    ),
                     onTap: () {
                       _logout(context);
                     },

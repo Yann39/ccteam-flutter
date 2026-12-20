@@ -103,6 +103,8 @@ class MemberDetail extends StatelessWidget {
 
   /// Display a confirmation popup when trying to delete a member
   _showDeleteMemberConfirmation(BuildContext context, String value) {
+    // the demo refuses deletions, stop before the confirmation (the page would close as if it was deleted)
+    if (AppUtils.refuseInDemo(context)) return;
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
@@ -655,7 +657,7 @@ class MemberDetail extends StatelessWidget {
     final MemberDetailProvider _memberDetailProvider = Provider.of<MemberDetailProvider>(context, listen: true);
     final RecordListProvider _recordListProvider = Provider.of<RecordListProvider>(context, listen: true);
     final LoginProvider _loginProvider = Provider.of<LoginProvider>(context, listen: false);
-    final bool _isAdmin = _loginProvider.loggedMember?.role == MemberRole.ROLE_ADMIN;
+    final bool _isAdmin = _loginProvider.isAdmin;
     final bool _isOwnProfile = _memberDetailProvider.currentMember?.id == _loginProvider.loggedMember?.id;
     final bool _canView = _loginProvider.canView || _isOwnProfile;
     // the page opens with what the members list knows, the sections needing the complete member wait for it

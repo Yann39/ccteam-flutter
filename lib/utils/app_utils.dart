@@ -21,6 +21,7 @@ import 'dart:async';
 
 import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/providers/message_provider.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/custom_graphql_exception.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/navigator_key.dart';
@@ -74,7 +75,20 @@ class AppUtils {
   static Exception? handleGraphQlException(QueryResult result) {
     final Exception? exception = _parseGraphQlException(result);
     _triggerSessionExpiredIfNeeded(exception);
+    _triggerDemoReadOnlyIfNeeded(exception);
     return exception;
+  }
+
+  /// Error code returned by the demo backend when a write is attempted.
+  static const String demoReadOnlyErrorCode = "demo_read_only";
+
+  /// In the demo, tell the user that the action is not available and return
+  /// true, so that the caller stops before calling the backend (forms,
+  /// deletions…). Returns false outside the demo.
+  static bool refuseInDemo(BuildContext context) {
+    if (!AppEnvironment.isDemo) return false;
+    Provider.of<MessageProvider>(context, listen: false).setMessage(AppString.demoReadOnly, MessageType.INFO);
+    return true;
   }
 
   /// Inner pure parser — no side effects, just returns the most
@@ -151,10 +165,28 @@ class AppUtils {
     });
   }
 
+  /// If [exception] is a write refused by the demo backend, show the
+  /// "not available in the demo" message, whoever catches the exception and
+  /// whatever error message the caller shows itself (likes, registrations,
+  /// comments… are sent without going through a form). Scheduled after the
+  /// frame like [_triggerSessionExpiredIfNeeded], so it replaces the
+  /// caller's generic error message.
+  static void _triggerDemoReadOnlyIfNeeded(Exception? exception) {
+    if (exception is! CustomGraphQlException || exception.code != demoReadOnlyErrorCode) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? ctx = navigatorKey.currentContext;
+      if (ctx == null) return;
+      Provider.of<MessageProvider>(ctx, listen: false).setMessage(AppString.demoReadOnly, MessageType.INFO);
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
   /// Handle specified [error] from service call.
   static void handleServiceException(dynamic error, MessageProvider messageProvider, LoginProvider loginProvider) {
     if (error is CustomGraphQlException) {
-      if (error.code == "token_expired") {
+      if (error.code == demoReadOnlyErrorCode) {
+        messageProvider.setMessage(AppString.demoReadOnly, MessageType.INFO);
+      } else if (error.code == "token_expired") {
         messageProvider.setMessage(AppString.errorTokenExpired, MessageType.SESSION_EXPIRED);
       } else if (error.code == "access_denied") {
         messageProvider.setMessage(AppString.errorRoleChanged, MessageType.SESSION_EXPIRED);
