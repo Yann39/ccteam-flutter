@@ -118,7 +118,6 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (context) => TimerProvider()),
         ChangeNotifierProvider(create: (context) => HomeProvider()),
-        ChangeNotifierProvider(create: (context) => PhotoProvider()),
         ChangeNotifierProvider(create: (context) => PasscodeProvider()),
         ChangeNotifierProvider(create: (context) => ChangePasscodeProvider()),
         ChangeNotifierProvider(create: (context) => MessageProvider()),
@@ -126,6 +125,11 @@ void main() async {
         ChangeNotifierProxyProvider<MessageProvider, LoginProvider>(
           create: (context) => LoginProvider(),
           update: (context, messageProvider, loginProvider) => loginProvider!..updateMessageProvider(messageProvider),
+        ),
+        // so that the galleries follow the switch between the production and the demo (each has its own Lychee album)
+        ChangeNotifierProxyProvider<LoginProvider, PhotoProvider>(
+          create: (context) => PhotoProvider(),
+          update: (context, loginProvider, photoProvider) => photoProvider!..updateLoginProvider(loginProvider),
         ),
         // so that we can check member role from RecordListProvider
         ChangeNotifierProxyProvider<LoginProvider, RecordListProvider>(

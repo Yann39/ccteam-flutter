@@ -184,15 +184,19 @@ flutter run lib/main.dart --dart-define=API_BASE_URL=http://10.0.2.2:5001/ccteam
 
 To offer the public demo (the _Try the demo_ button on the login screen), also set `DEMO_API_BASE_URL` to the
 demo instance of the backend (see the _Demo instance_ section of the backend README). The button is hidden when
-it is not set :
+it is not set. `LYCHEE_DEMO_ROOT_ALBUM_ID` is the Lychee album of the demo, its sub-albums are the galleries of the
+demo :
 
 ```bash
-flutter run lib/main.dart --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
+flutter run lib/main.dart --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx --dart-define=LYCHEE_DEMO_ROOT_ALBUM_ID=yyyyyyyyyy
 ```
 
 The demo account sees every screen, forms included, but nothing is saved: the demo backend refuses every write and
-the app tells the user that the action is not available in the demo. Photo galleries and push notifications are
-disabled in the demo.
+the app tells the user that the action is not available in the demo. Push notifications are disabled in the demo.
+
+The demo never shows the real club photos: its galleries come from an album of its own on Lychee, outside the album
+of the club (otherwise the club would see it among its galleries), public like it since the app reads it without
+logging in. Without `LYCHEE_DEMO_ROOT_ALBUM_ID`, the galleries tab of the demo only says that they are not available.
 
 To deploy the app in release mode :
 
@@ -228,12 +232,13 @@ This is read by the _build.gradle_ file (drives the Play Store + Android system 
 Build the application bundle :
 
 ```bash
-flutter build appbundle --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
+flutter build appbundle --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx --dart-define=LYCHEE_DEMO_ROOT_ALBUM_ID=yyyyyyyyyy
 ```
 
 > [!important]
 > Don't forget to set the API_BASE_URL, LYCHEE_BASE_URL and LYCHEE_ROOT_ALBUM_ID environment variables when building the app for release, otherwise the app won't work properly.
-> `DEMO_API_BASE_URL` is optional, without it the release has no demo.
+> `DEMO_API_BASE_URL` is optional, without it the release has no demo. `LYCHEE_DEMO_ROOT_ALBUM_ID` is optional too,
+> without it the demo has no gallery.
 
 Then, you can upload the generated AAB file to the Google Play Console and follow the instructions to publish your app.
 

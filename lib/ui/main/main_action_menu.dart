@@ -27,7 +27,7 @@ import 'package:url_launcher/url_launcher.dart';
 class MainActionMenu extends StatelessWidget {
   /// Launch the contact email composer.
   Future<void> _openContactMail(BuildContext context) async {
-    final Uri uri = Uri.parse("mailto:admin@ccteam.club");
+    final Uri uri = Uri.parse("mailto:contact@ccteam.club");
     final MessageProvider messageProvider = Provider.of<MessageProvider>(context, listen: false);
     try {
       // skip the canLaunchUrl gate and let the OS pick a handler

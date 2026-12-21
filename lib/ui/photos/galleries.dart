@@ -22,6 +22,7 @@ import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/providers/photo_provider.dart';
 import 'package:ccteam/ui/main/main_action_menu.dart';
 import 'package:ccteam/ui/main/main_drawer.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/custom_decorations.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:ccteam/widgets/loading_content.dart';
@@ -47,8 +48,8 @@ class Galleries extends StatelessWidget {
                 decoration: CustomDecorations.mainContent,
                 child: RestrictedContent(),
               )
-              // the galleries hold the real club photos, not shown in the demo
-              : _loginProvider.isDemo
+              // the demo never shows the real club photos, only those of its own album when this build knows it
+              : !AppEnvironment.hasGalleries
               ? Container(
                 decoration: CustomDecorations.mainContent,
                 child: Center(

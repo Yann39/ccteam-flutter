@@ -39,6 +39,15 @@ class AppEnvironment {
   /// Base URL of the current backend instance.
   static String get apiBaseUrl => _demo ? DEMO_API_BASE_URL : API_BASE_URL;
 
+  /// Lychee album whose sub-albums are the galleries of the current instance.
+  /// The demo has an album of its own ([LYCHEE_DEMO_ROOT_ALBUM_ID]), it never
+  /// shows the real club photos.
+  static String get lycheeRootAlbumId => _demo ? LYCHEE_DEMO_ROOT_ALBUM_ID : LYCHEE_ROOT_ALBUM_ID;
+
+  /// Whether there are galleries to show: always in production, in the demo
+  /// only when this build knows the album of the demo.
+  static bool get hasGalleries => !_demo || LYCHEE_DEMO_ROOT_ALBUM_ID.isNotEmpty;
+
   /// Switch to the demo instance or back to the production one. The GraphQL
   /// client is rebuilt so that nothing cached from one instance shows up in
   /// the other (the ids of both databases overlap).

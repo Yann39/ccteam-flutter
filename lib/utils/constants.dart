@@ -48,6 +48,8 @@ const String API_DEMO_LOGIN_ENDPOINT = '/rest/demoLogin';
 const String LYCHEE_BASE_URL = String.fromEnvironment('LYCHEE_BASE_URL');
 const String LYCHEE_ALBUM_ENDPOINT = '/api/v2/Album';
 const String LYCHEE_ROOT_ALBUM_ID = String.fromEnvironment('LYCHEE_ROOT_ALBUM_ID');
+// Lychee album of the demo, its sub-albums are the galleries of the demo (no gallery in the demo when it is not set)
+const String LYCHEE_DEMO_ROOT_ALBUM_ID = String.fromEnvironment('LYCHEE_DEMO_ROOT_ALBUM_ID');
 
 const String DATE_FORMAT = 'dd/MM/yyyy HH:mm';
 const String DATE_FORMAT_TXT = 'dd MMM yyyy HH:mm';

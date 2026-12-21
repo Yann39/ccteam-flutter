@@ -3,7 +3,8 @@
 in progress
 
 - Added a "Try the demo" button on the login screen, opening a read-only demo with fictitious data, without e-mail
-  nor passcode (only when the app is built with `DEMO_API_BASE_URL`)
+  nor passcode (only when the app is built with `DEMO_API_BASE_URL`). The demo shows galleries of its own Lychee
+  album, never the club photos (only when the app is built with `LYCHEE_DEMO_ROOT_ALBUM_ID`)
 - Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events, members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
 - Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
 - Fixed the event, member, lap record and bike pages showing the entered values when the save failed, and the brand of a bike or the bike of a lap record picked in a cancelled edit
