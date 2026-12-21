@@ -90,6 +90,7 @@ class AppString {
   static const String verify = 'Vérifier';
   static const String finish = 'Terminer';
   static const String createAccount = 'Créer un compte';
+  static const String or = 'ou';
   static const String tryDemo = 'Essayer la démo';
   static const String leaveDemo = 'Quitter la démo';
   static const String demoBanner =

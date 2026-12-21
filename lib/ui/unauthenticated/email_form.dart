@@ -117,20 +117,33 @@ class _EmailFormState extends State<EmailForm> {
       child: Text(AppString.createAccount, style: TextStyle(color: Colors.blue[900])),
     );
 
-    // public read-only demo, straight in without e-mail nor passcode (only when this build knows a demo instance)
+    // "ou" separator, keeps the demo apart from the login of the members
+    final _orSeparator = Row(
+      children: <Widget>[
+        const Expanded(child: Divider(color: Colors.black26)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          child: Text(AppString.or, style: TextStyle(color: Colors.black54)),
+        ),
+        const Expanded(child: Divider(color: Colors.black26)),
+      ],
+    );
+
+    // public read-only demo, straight in without e-mail nor passcode (only when this build knows a demo instance), in
+    // red but not filled, so that "Continuer" stays the main action
     final _tryDemoButton = OutlinedButton.icon(
       key: Key('tryDemoButton'),
       style: OutlinedButton.styleFrom(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        side: BorderSide(color: Colors.black26),
         padding: EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 12.0),
-        side: BorderSide(color: Colors.orange[800]!),
+        backgroundColor: Colors.black12,
       ),
       onPressed: () {
         FocusScope.of(context).unfocus();
         _loginProvider.loginDemo();
       },
-      icon: Icon(Icons.play_circle_outline, color: Colors.orange[800]),
-      label: Text(AppString.tryDemo, style: TextStyle(color: Colors.orange[900])),
+      label: Text(AppString.tryDemo, style: TextStyle(color: Colors.white)),
     );
 
     return Form(
@@ -147,7 +160,7 @@ class _EmailFormState extends State<EmailForm> {
         actions: <Widget>[
           _emailContinueButton,
           _createAccountButton,
-          if (AppEnvironment.isDemoAvailable) ...<Widget>[const SizedBox(height: 16.0), _tryDemoButton],
+          if (AppEnvironment.isDemoAvailable) ...<Widget>[_orSeparator, const SizedBox(height: 8.0), _tryDemoButton],
         ],
       ),
     );
