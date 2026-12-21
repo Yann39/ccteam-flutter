@@ -19,6 +19,7 @@
 
 import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/providers/record_list_provider.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:ccteam/widgets/avatar_image.dart';
@@ -94,7 +95,7 @@ class MainDrawer extends StatelessWidget {
                 ),
               ],
             ),
-            if (_loginProvider.isDemo)
+            if (AppEnvironment.showDemoMarks)
               Container(
                 margin: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 4.0),
                 padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
@@ -178,10 +179,10 @@ class MainDrawer extends StatelessWidget {
                   ),
                   Divider(),
                   ListTile(
-                    leading: Icon(_loginProvider.isDemo ? Icons.exit_to_app : Icons.lock, color: Colors.red[900]),
+                    leading: Icon(AppEnvironment.showDemoMarks ? Icons.exit_to_app : Icons.lock, color: Colors.red[900]),
                     trailing: Icon(Icons.arrow_right, color: Colors.black),
                     title: Text(
-                      _loginProvider.isDemo ? AppString.leaveDemo : AppString.disconnect,
+                      AppEnvironment.showDemoMarks ? AppString.leaveDemo : AppString.disconnect,
                       style: TextStyle(color: Colors.black),
                     ),
                     onTap: () {

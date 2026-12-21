@@ -48,6 +48,11 @@ class AppEnvironment {
   /// only when this build knows the album of the demo.
   static bool get hasGalleries => !_demo || LYCHEE_DEMO_ROOT_ALBUM_ID.isNotEmpty;
 
+  /// Whether the marks of the demo show (corner ribbon, notice of the drawer,
+  /// "Quitter la démo"): always in the demo, except on the screenshots of the
+  /// documentation ([SCREENSHOTS]).
+  static bool get showDemoMarks => _demo && !SCREENSHOTS;
+
   /// Switch to the demo instance or back to the production one. The GraphQL
   /// client is rebuilt so that nothing cached from one instance shows up in
   /// the other (the ids of both databases overlap).

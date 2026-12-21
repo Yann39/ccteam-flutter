@@ -252,6 +252,40 @@ To run integration tests :
 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/login_test.dart
 ```
 
+## Screenshots of the documentation
+
+The screenshots of this README and of the website are taken automatically, on the demo, by
+_integration_test/screenshots_test.dart_: the app goes through its screens by itself, and on each screen the driver
+(_test_driver/screenshots.dart_, on the computer) saves a PNG of the whole screen of the device with `adb`, status and
+navigation bars included. Meanwhile, the status bar is in the demo mode of Android (12:00, full battery and wifi, no
+mobile network nor notification icon).
+
+Copy _screenshots.example.json_ to _screenshots.json_ (ignored by git) and fill in the `--dart-define` values, start
+an emulator, then :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tool\screenshots.ps1
+```
+
+The screenshots land in _screenshots/&lt;emulator&gt;/_ (ignored by git), whose previous screenshots are deleted first:
+
+- the PNGs of the device, at full size;
+- _doc/_: the same as JPGs 277 pixels wide, the size of the screenshots of _doc/_ in this repository (`-DocWidth` to
+  change it);
+- _site/_: the same as JPGs at full size, for the website, which resizes them itself.
+
+The Galaxy S25 emulator (1080 × 2340) gives the proportions of the screenshots of _doc/_. With several devices
+connected, pick one with `-Device emulator-5554` (see `adb devices`).
+
+The app is built in debug mode with `SCREENSHOTS=true`: no debug banner, and no mark of the demo (corner ribbon,
+notice of the drawer, "Quitter la démo"), the demo account showing as the admin it acts as. `flutter drive` installs this
+build over the debug app of the device (_net.ccteam.dev_) and uninstalls it at the end: the debug app is no longer on
+the device afterwards, with its session, `flutter run` installs it again. The Play Store app (_net.ccteam_) is not
+touched. Each screenshot waits for the images of the screen (avatars, photos), downloaded again on each run.
+
+The test finds its way by texts and icons (_Barcelone - Circuit de Catalunya_, _Lédenon_, _Julien Rochat_, the
+_YZF-R6_ of the demo account...): a change of the screens or of the demo data may need a change of the test.
+
 # Data privacy
 
 The data collected by the application is stored securely in a database and is not shared with any third parties.

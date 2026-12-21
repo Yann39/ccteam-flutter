@@ -13,6 +13,8 @@ in progress
 - Fixed the avatars always saved as PNG, much heavier than needed for a photo, with the name (and so the type) of the
   original image: they are now JPEG images compressed once (PNG only when they have transparent pixels), without the
   metadata of the original photo (GPS position...), and the name follows the actual format
+- Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
+  on an Android emulator (see the README)
 
 # 1.3.3
 

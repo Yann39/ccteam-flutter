@@ -51,6 +51,10 @@ const String LYCHEE_ROOT_ALBUM_ID = String.fromEnvironment('LYCHEE_ROOT_ALBUM_ID
 // Lychee album of the demo, its sub-albums are the galleries of the demo (no gallery in the demo when it is not set)
 const String LYCHEE_DEMO_ROOT_ALBUM_ID = String.fromEnvironment('LYCHEE_DEMO_ROOT_ALBUM_ID');
 
+// Set by tool/screenshots.ps1 only: the screenshots of the documentation are taken on the demo, without the debug
+// banner nor the marks of the demo (corner ribbon, notice of the drawer, demo role)
+const bool SCREENSHOTS = bool.fromEnvironment('SCREENSHOTS');
+
 const String DATE_FORMAT = 'dd/MM/yyyy HH:mm';
 const String DATE_FORMAT_TXT = 'dd MMM yyyy HH:mm';
 const String DATE_FORMAT_DAY = 'dd/MM/yyyy';

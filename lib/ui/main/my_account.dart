@@ -23,6 +23,7 @@ import 'package:ccteam/models/membership_fee.dart';
 import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/providers/member_creation_provider.dart';
 import 'package:ccteam/providers/record_list_provider.dart';
+import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/custom_decorations.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/enums.dart';
@@ -187,9 +188,11 @@ class _MyAccountState extends State<MyAccount> {
   /// the entire row is collapsed to a zero-height SizedBox so we don't
   /// push down the layout for nothing.
   Widget _buildRoleBadges(Member member) {
+    final bool demoAccount = member.role == MemberRole.ROLE_DEMO;
     final bool isMember = member.role == MemberRole.ROLE_MEMBER;
-    final bool isAdmin = member.role == MemberRole.ROLE_ADMIN;
-    final bool isDemo = member.role == MemberRole.ROLE_DEMO;
+    // the demo account acts as an admin, shown as such on the screenshots of the documentation
+    final bool isAdmin = member.role == MemberRole.ROLE_ADMIN || (demoAccount && SCREENSHOTS);
+    final bool isDemo = demoAccount && !SCREENSHOTS;
     final BoardRole? boardRole = member.boardRole;
     if (!isMember && !isAdmin && !isDemo && boardRole == null) return const SizedBox.shrink();
     return Padding(

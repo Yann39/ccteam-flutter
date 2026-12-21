@@ -27,6 +27,7 @@ import 'package:ccteam/providers/member_creation_provider.dart';
 import 'package:ccteam/providers/member_detail_provider.dart';
 import 'package:ccteam/providers/member_list_provider.dart';
 import 'package:ccteam/providers/message_provider.dart';
+import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/string_utils.dart';
@@ -351,7 +352,8 @@ class _AddEditMemberState extends State<AddEditMember> {
             label = AppString.memberRoleAdmin;
             break;
           case MemberRole.ROLE_DEMO:
-            label = AppString.memberRoleDemo;
+            // the demo account acts as an admin, shown as such on the screenshots of the documentation
+            label = SCREENSHOTS ? AppString.memberRoleAdmin : AppString.memberRoleDemo;
             break;
         }
         return DropdownMenuItem<MemberRole>(

@@ -86,6 +86,8 @@ import 'package:ccteam/ui/tracks/circuit_detail.dart';
 import 'package:ccteam/ui/tracks/track_detail.dart';
 import 'package:ccteam/ui/unauthenticated/loading.dart';
 import 'package:ccteam/ui/unauthenticated/login.dart';
+import 'package:ccteam/utils/app_environment.dart';
+import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/graphql_connection.dart';
 import 'package:ccteam/utils/navigator_key.dart';
@@ -329,9 +331,11 @@ class CCTeamApp extends StatelessWidget {
         navigatorKey: navigatorKey,
         scaffoldMessengerKey: scaffoldMessengerKey,
         title: AppString.applicationTitle,
+        // no debug banner on the screenshots of the documentation, taken in debug mode
+        debugShowCheckedModeBanner: !SCREENSHOTS,
         // corner ribbon on every page while the app runs the demo (it does not catch the taps)
         builder: (BuildContext context, Widget? child) => Consumer<LoginProvider>(
-          builder: (BuildContext context, LoginProvider loginProvider, Widget? _) => loginProvider.isDemo
+          builder: (BuildContext context, LoginProvider loginProvider, Widget? _) => AppEnvironment.showDemoMarks
               ? Banner(
                   message: AppString.memberRoleDemo.toUpperCase(),
                   location: BannerLocation.topEnd,

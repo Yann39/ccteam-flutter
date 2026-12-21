@@ -99,6 +99,10 @@ dev_dependencies:
   integration_test:
     sdk: flutter
 
+  # Driver of the screenshots test (test_driver/screenshots.dart), runs on the computer
+  flutter_driver:
+    sdk: flutter
+
   # Contains a set of recommended lints for Flutter code
   flutter_lints: ^6.0.0
 
