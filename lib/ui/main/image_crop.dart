@@ -19,6 +19,7 @@
 
 import 'package:ccteam/providers/avatar_provider.dart';
 import 'package:ccteam/providers/message_provider.dart';
+import 'package:ccteam/utils/avatar_cropper.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:crop_your_image/crop_your_image.dart';
@@ -38,11 +39,12 @@ class ImageCrop extends StatelessWidget {
         child: Crop(
           image: _avatarProvider.pickedImage!.readAsBytesSync(),
           controller: _controller,
+          imageCropper: const AvatarCropper(),
           progressIndicator: CircularProgressIndicator(),
           onCropped: (image) {
             switch (image) {
               case CropSuccess(:final croppedImage):
-                _avatarProvider.setCroppedImage(croppedImage);
+                _avatarProvider.setCropResult(croppedImage);
                 Navigator.pop(context);
               case CropFailure(:final cause):
                 Provider.of<MessageProvider>(
@@ -65,7 +67,9 @@ class ImageCrop extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.red[700],
-        onPressed: () => _controller.cropCircle(),
+        // square crop, the circle is only drawn on screen: a circle crop always gives a PNG (transparent corners),
+        // heavy for a photo, while the avatars are displayed in circles anyway (see AvatarCropper)
+        onPressed: () => _controller.crop(),
         child: Icon(Icons.check, color: Colors.white),
       ),
     );

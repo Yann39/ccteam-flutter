@@ -9,6 +9,9 @@ in progress
 - Fixed the event, member, lap record and bike pages showing the entered values when the save failed, and the brand of a bike or the bike of a lap record picked in a cancelled edit
 - Fixed a double tap on the save button of the bike and member forms sending the form twice
 - Fixed a possible crash when opening the edit form of a news item
+- Fixed the avatars always saved as PNG, much heavier than needed for a photo, with the name (and so the type) of the
+  original image: they are now JPEG images compressed once (PNG only when they have transparent pixels), without the
+  metadata of the original photo (GPS position...), and the name follows the actual format
 
 # 1.3.3
 

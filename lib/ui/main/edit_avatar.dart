@@ -85,9 +85,9 @@ class _EditAvatarState extends State<EditAvatar> {
     final avatarProvider = Provider.of<AvatarProvider>(context, listen: false);
     final XFile? image = await ImagePicker().pickImage(
       source: ImageSource.gallery,
+      // no imageQuality: the crop encodes the image again (AvatarCropper), a compression here would only add a loss
       maxWidth: 768,
       maxHeight: 768,
-      imageQuality: 60,
     );
     if (image != null) {
       avatarProvider.setPickedImage(File(image.path));
@@ -110,9 +110,9 @@ class _EditAvatarState extends State<EditAvatar> {
     final avatarProvider = Provider.of<AvatarProvider>(context, listen: false);
     final XFile? image = await ImagePicker().pickImage(
       source: ImageSource.camera,
+      // no imageQuality: the crop encodes the image again (AvatarCropper), a compression here would only add a loss
       maxWidth: 768,
       maxHeight: 768,
-      imageQuality: 60,
     );
     if (image != null) {
       avatarProvider.setPickedImage(File(image.path));
