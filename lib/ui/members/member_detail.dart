@@ -353,7 +353,10 @@ class MemberDetail extends StatelessWidget {
                 verticalInside: BorderSide(color: Colors.black.withAlpha(76), width: 1),
               ),
               children: [
-                for (MembershipFee fee in memberDetailProvider.currentMember!.membershipFees!)
+                // from the most recent year to the oldest
+                for (MembershipFee fee in [
+                  ...memberDetailProvider.currentMember!.membershipFees!,
+                ]..sort((a, b) => (b.year ?? 0).compareTo(a.year ?? 0)))
                   TableRow(
                     children: [
                       Padding(

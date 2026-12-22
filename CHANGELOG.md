@@ -15,6 +15,7 @@ in progress
   metadata of the original photo (GPS position...), and the name follows the actual format
 - Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
   on an Android emulator (see the README)
+- Fixed the membership fees of a member not sorted, they are now listed from the most recent year to the oldest
 
 # 1.3.3
 
