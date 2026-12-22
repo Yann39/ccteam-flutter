@@ -33,6 +33,7 @@ import 'package:ccteam/providers/record_detail_provider.dart';
 import 'package:ccteam/providers/record_list_provider.dart';
 import 'package:ccteam/ui/members/bike_equipment_list.dart';
 import 'package:ccteam/ui/members/bike_maintenance_card.dart';
+import 'package:ccteam/utils/app_utils.dart';
 import 'package:ccteam/utils/bike_sheet_pdf.dart';
 import 'package:ccteam/utils/bike_utils.dart';
 import 'package:ccteam/utils/custom_decorations.dart';
@@ -114,6 +115,8 @@ class _BikeDetailState extends State<BikeDetail> with SingleTickerProviderStateM
   /// Confirm + delete the current bike, then pop back to the "My bikes" list.
   /// Same dialog content as the bike form (including the warning about event participations losing their bike reference).
   void _confirmAndDelete(BuildContext context, Bike bike) {
+    // the demo refuses deletions, stop before the confirmation (the page would close as if it was deleted)
+    if (AppUtils.refuseInDemo(context)) return;
     final BikeListProvider bikeListProvider = Provider.of<BikeListProvider>(context, listen: false);
     showDialog(
       context: context,

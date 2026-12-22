@@ -53,6 +53,8 @@ class _MemberListState extends State<MemberList> {
     MemberRole.ROLE_MEMBER,
     MemberRole.ROLE_GUEST,
     MemberRole.ROLE_ADMIN,
+    // only exists in the demo database, where the demo account is listed like the other members
+    MemberRole.ROLE_DEMO,
   };
 
   /// Display order of the role chips in the filter sheet (non-USER first).
@@ -85,6 +87,8 @@ class _MemberListState extends State<MemberList> {
         return AppString.memberRoleMember;
       case MemberRole.ROLE_ADMIN:
         return AppString.memberRoleAdmin;
+      case MemberRole.ROLE_DEMO:
+        return AppString.memberRoleDemo;
     }
   }
 
@@ -98,6 +102,8 @@ class _MemberListState extends State<MemberList> {
         return Icons.person;
       case MemberRole.ROLE_ADMIN:
         return Icons.admin_panel_settings;
+      case MemberRole.ROLE_DEMO:
+        return Icons.visibility;
     }
   }
 
@@ -111,6 +117,8 @@ class _MemberListState extends State<MemberList> {
         return Colors.blue[700]!;
       case MemberRole.ROLE_ADMIN:
         return Colors.red[700]!;
+      case MemberRole.ROLE_DEMO:
+        return Colors.orange[800]!;
     }
   }
 

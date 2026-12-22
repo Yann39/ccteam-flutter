@@ -15,3 +15,7 @@ packages
 android/key.properties
 **/.cxx
 .flutter-plugins-dependencies
+
+# screenshots of tool/screenshots.ps1, and its --dart-define values
+/screenshots/
+/screenshots.json

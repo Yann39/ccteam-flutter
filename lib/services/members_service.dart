@@ -115,6 +115,16 @@ class MembersService {
     );
   }
 
+  /// Log in as the demo account on the demo instance, without passcode nor
+  /// device verification. The response holds the JWT token and the e-mail
+  /// address of the demo account.
+  Future<http.Response> demoLogin() {
+    return http.post(
+      Uri.parse(DEMO_API_BASE_URL + API_DEMO_LOGIN_ENDPOINT),
+      headers: <String, String>{'Content-Type': 'application/json; charset=UTF-8'},
+    );
+  }
+
   /// Fetch the authenticated member's trusted devices. [deviceSecret] lets the
   /// server flag the current device in the returned list.
   Future<List<TrustedDevice>> getMyTrustedDevices(String deviceSecret) async {

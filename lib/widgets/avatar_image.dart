@@ -18,6 +18,7 @@
  */
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/graphql_connection.dart';
@@ -62,8 +63,10 @@ class AvatarImage extends StatelessWidget {
   /// when the avatar is rendered on a light card.
   final Color placeholderIconColor;
 
-  /// Build the absolute avatar URL for the given member.
-  static String urlFor(int memberId) => '$API_BASE_URL$API_AVATARS_ENDPOINT/$memberId';
+  /// Build the absolute avatar URL for the given member, on the current
+  /// instance (the demo ids overlap the production ones, the base URL keeps
+  /// their cached avatars apart).
+  static String urlFor(int memberId) => '${AppEnvironment.apiBaseUrl}$API_AVATARS_ENDPOINT/$memberId';
 
   /// Drop any cached bytes for [memberId]'s avatar — both the
   /// in-memory image cache and the on-disk store managed by

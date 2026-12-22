@@ -19,7 +19,9 @@
 
 enum AuthStatus { Initializing, Unauthenticated, Authenticating, Authenticated }
 
-enum MemberRole { ROLE_USER, ROLE_GUEST, ROLE_MEMBER, ROLE_ADMIN }
+/// [ROLE_DEMO] is the public demo account: it sees everything an admin sees,
+/// but the demo backend refuses all its writes.
+enum MemberRole { ROLE_USER, ROLE_GUEST, ROLE_MEMBER, ROLE_ADMIN, ROLE_DEMO }
 
 /// Position held by a member in the club's executive board (orthogonal to
 /// the security [MemberRole]). At most one member holds each role at a

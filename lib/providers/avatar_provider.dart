@@ -21,6 +21,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
+import 'package:path/path.dart' as p;
 
 import 'login_provider.dart';
 import 'message_provider.dart';
@@ -63,6 +64,35 @@ class AvatarProvider extends ChangeNotifier {
   void setCroppedImage(Uint8List? croppedImage) async {
     _croppedImage = croppedImage;
     _notifyListeners();
+  }
+
+  /// Set the [croppedImage] produced by the crop page, and give the image name the extension of its actual format:
+  /// the crop encodes the image again (a GIF or a WebP becomes a PNG), and the server deduces the Content-Type of the
+  /// avatar from the extension of its name.
+  void setCropResult(Uint8List croppedImage) {
+    _croppedImage = croppedImage;
+    final String? extension = _imageExtension(croppedImage);
+    if (extension != null) {
+      _pickedImageName = p.setExtension(_pickedImageName ?? 'avatar', extension);
+    }
+    _notifyListeners();
+  }
+
+  /// Get the file extension of the image format of [bytes], read from its signature, or null if not recognised.
+  static String? _imageExtension(Uint8List bytes) {
+    bool startsWith(List<int> signature, [int offset = 0]) {
+      if (bytes.length < offset + signature.length) return false;
+      for (int i = 0; i < signature.length; i++) {
+        if (bytes[offset + i] != signature[i]) return false;
+      }
+      return true;
+    }
+
+    if (startsWith([0xFF, 0xD8, 0xFF])) return '.jpg';
+    if (startsWith([0x89, 0x50, 0x4E, 0x47])) return '.png';
+    if (startsWith([0x47, 0x49, 0x46, 0x38])) return '.gif';
+    if (startsWith([0x52, 0x49, 0x46, 0x46]) && startsWith([0x57, 0x45, 0x42, 0x50], 8)) return '.webp';
+    return null;
   }
 
   /// Update message provider with the specified [messageProvider].

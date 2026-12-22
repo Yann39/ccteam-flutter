@@ -90,6 +90,15 @@ class AppString {
   static const String verify = 'Vérifier';
   static const String finish = 'Terminer';
   static const String createAccount = 'Créer un compte';
+  static const String or = 'ou';
+  static const String tryDemo = 'Essayer la démo';
+  static const String leaveDemo = 'Quitter la démo';
+  static const String demoBanner =
+      'Version de démonstration : données fictives, aucune modification n\'est enregistrée';
+  static const String demoReadOnly = 'Cette action n\'est pas disponible dans la version de démonstration';
+  static const String demoGalleriesNotAvailable =
+      'Les galeries photos ne sont pas disponibles dans la version de démonstration';
+  static const String demoLoginError = "La démo n'est pas disponible pour le moment, veuillez réessayer plus tard";
   static const String enterPasscode = 'Saisissez votre passcode';
   static const String createYourPasscode = 'Création de votre passcode';
   static const String useAnotherEmailAddress = 'Utiliser une autre adresse e-mail';
@@ -272,6 +281,7 @@ class AppString {
   static const String memberRoleGuest = 'Membre invité';
   static const String memberRoleMember = 'Membre';
   static const String memberRoleAdmin = 'Administrateur';
+  static const String memberRoleDemo = 'Démo';
   static const String memberPasswordMandatory = 'Le mot de passe est obligatoire';
   static const String memberLoginFailed =
       'Connexion impossible, vérifiez vos informations et assurez-vous que votre compte est actif';

@@ -24,6 +24,7 @@ import 'package:ccteam/providers/news_creation_provider.dart';
 import 'package:ccteam/providers/news_detail_provider.dart';
 import 'package:ccteam/providers/news_list_provider.dart';
 import 'package:ccteam/ui/news/news_likers_sheet.dart';
+import 'package:ccteam/utils/app_utils.dart';
 import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/custom_decorations.dart';
 import 'package:ccteam/utils/date_utils.dart';
@@ -82,6 +83,8 @@ class NewsDetail extends StatelessWidget {
 
   /// Display a confirmation popup when trying to delete a news.
   _showDeleteNewsConfirmation(BuildContext context, String value) {
+    // the demo refuses deletions, stop before the confirmation (the page would close as if it was deleted)
+    if (AppUtils.refuseInDemo(context)) return;
     showDialog(
       context: context,
       builder: (_) => AlertDialog(

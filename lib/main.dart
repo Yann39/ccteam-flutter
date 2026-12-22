@@ -86,6 +86,8 @@ import 'package:ccteam/ui/tracks/circuit_detail.dart';
 import 'package:ccteam/ui/tracks/track_detail.dart';
 import 'package:ccteam/ui/unauthenticated/loading.dart';
 import 'package:ccteam/ui/unauthenticated/login.dart';
+import 'package:ccteam/utils/app_environment.dart';
+import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/graphql_connection.dart';
 import 'package:ccteam/utils/navigator_key.dart';
@@ -118,7 +120,6 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (context) => TimerProvider()),
         ChangeNotifierProvider(create: (context) => HomeProvider()),
-        ChangeNotifierProvider(create: (context) => PhotoProvider()),
         ChangeNotifierProvider(create: (context) => PasscodeProvider()),
         ChangeNotifierProvider(create: (context) => ChangePasscodeProvider()),
         ChangeNotifierProvider(create: (context) => MessageProvider()),
@@ -126,6 +127,11 @@ void main() async {
         ChangeNotifierProxyProvider<MessageProvider, LoginProvider>(
           create: (context) => LoginProvider(),
           update: (context, messageProvider, loginProvider) => loginProvider!..updateMessageProvider(messageProvider),
+        ),
+        // so that the galleries follow the switch between the production and the demo (each has its own Lychee album)
+        ChangeNotifierProxyProvider<LoginProvider, PhotoProvider>(
+          create: (context) => PhotoProvider(),
+          update: (context, loginProvider, photoProvider) => photoProvider!..updateLoginProvider(loginProvider),
         ),
         // so that we can check member role from RecordListProvider
         ChangeNotifierProxyProvider<LoginProvider, RecordListProvider>(
@@ -325,6 +331,19 @@ class CCTeamApp extends StatelessWidget {
         navigatorKey: navigatorKey,
         scaffoldMessengerKey: scaffoldMessengerKey,
         title: AppString.applicationTitle,
+        // no debug banner on the screenshots of the documentation, taken in debug mode
+        debugShowCheckedModeBanner: !SCREENSHOTS,
+        // corner ribbon on every page while the app runs the demo (it does not catch the taps)
+        builder: (BuildContext context, Widget? child) => Consumer<LoginProvider>(
+          builder: (BuildContext context, LoginProvider loginProvider, Widget? _) => AppEnvironment.showDemoMarks
+              ? Banner(
+                  message: AppString.memberRoleDemo.toUpperCase(),
+                  location: BannerLocation.topEnd,
+                  color: Colors.orange[800]!,
+                  child: child!,
+                )
+              : child!,
+        ),
         initialRoute: '/',
         routes: {
           '/imageCrop': (context) => ImageCrop(),

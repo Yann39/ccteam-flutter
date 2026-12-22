@@ -1,0 +1,7 @@
+{
+  "API_BASE_URL": "https://ccteam.example.com/ccteam-gql",
+  "DEMO_API_BASE_URL": "https://ccteam.example.com/ccteam-gql-demo",
+  "LYCHEE_BASE_URL": "https://lychee.example.com/",
+  "LYCHEE_ROOT_ALBUM_ID": "xxxxxxxxxx",
+  "LYCHEE_DEMO_ROOT_ALBUM_ID": "yyyyyyyyyy"
+}

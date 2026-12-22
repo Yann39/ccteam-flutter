@@ -19,6 +19,7 @@
 
 import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/providers/record_list_provider.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:ccteam/widgets/avatar_image.dart';
@@ -94,6 +95,25 @@ class MainDrawer extends StatelessWidget {
                 ),
               ],
             ),
+            if (AppEnvironment.showDemoMarks)
+              Container(
+                margin: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 4.0),
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
+                decoration: BoxDecoration(
+                  color: Colors.orange[50]!.withValues(alpha: 0.85),
+                  borderRadius: BorderRadius.circular(8.0),
+                  border: Border.all(color: Colors.orange[800]!),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.visibility, size: 18.0, color: Colors.orange[800]),
+                    const SizedBox(width: 10.0),
+                    Expanded(
+                      child: Text(AppString.demoBanner, style: TextStyle(fontSize: 13.0, color: Colors.black87)),
+                    ),
+                  ],
+                ),
+              ),
             Container(
               child: Column(
                 children: <Widget>[
@@ -159,9 +179,12 @@ class MainDrawer extends StatelessWidget {
                   ),
                   Divider(),
                   ListTile(
-                    leading: Icon(Icons.lock, color: Colors.red[900]),
+                    leading: Icon(AppEnvironment.showDemoMarks ? Icons.exit_to_app : Icons.lock, color: Colors.red[900]),
                     trailing: Icon(Icons.arrow_right, color: Colors.black),
-                    title: Text(AppString.disconnect, style: TextStyle(color: Colors.black)),
+                    title: Text(
+                      AppEnvironment.showDemoMarks ? AppString.leaveDemo : AppString.disconnect,
+                      style: TextStyle(color: Colors.black),
+                    ),
                     onTap: () {
                       _logout(context);
                     },

@@ -19,7 +19,9 @@
 
 import 'dart:collection';
 
+import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/services/galleries_service.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -41,12 +43,25 @@ class PhotoProvider extends ChangeNotifier {
   // current loading status
   LoadingStatus _loadingStatus = LoadingStatus.notLoaded;
 
+  // Lychee album whose sub-albums are the current galleries, the production and the demo each have their own
+  String? _rootAlbumId;
+
   LoadingStatus get loadingStatus => _loadingStatus;
 
   // constructor
   PhotoProvider() {
     // as soon as it is instantiated, we fetch all galleries
     _fetchGalleries();
+  }
+
+  /// Called on each change of the login state: entering or leaving the demo
+  /// switches the Lychee album, the galleries of the other one are dropped.
+  void updateLoginProvider(LoginProvider loginProvider) {
+    if (AppEnvironment.lycheeRootAlbumId != _rootAlbumId) {
+      _rootAlbumId = AppEnvironment.lycheeRootAlbumId;
+      // once the current build is over, the listeners cannot be notified during it
+      Future.microtask(_fetchGalleries);
+    }
   }
 
   UnmodifiableListView<Photo> get photos => UnmodifiableListView(_photos);
@@ -79,16 +94,29 @@ class PhotoProvider extends ChangeNotifier {
     }
   }
 
-  /// Get the list of all galleries
+  /// Get the list of all galleries, the sub-albums of the Lychee album of the
+  /// current instance (production or demo)
   void _fetchGalleries() async {
+    final String rootAlbumId = AppEnvironment.lycheeRootAlbumId;
+    _rootAlbumId = rootAlbumId;
+    _galleries = [];
+    _photos = [];
+    // the demo never shows the real club photos, nothing to fetch when it has no album of its own
+    if (!AppEnvironment.hasGalleries) {
+      _updateStatus(LoadingStatus.notLoaded);
+      return;
+    }
     _updateStatus(LoadingStatus.loading);
-    await _galleriesService.fetchGalleries().then(
+    await _galleriesService.fetchGalleries(rootAlbumId).then(
       (value) async {
+        // entered or left the demo meanwhile, the galleries of the other album are being fetched
+        if (rootAlbumId != _rootAlbumId) return;
         _log.fine("Galleries list retrieved successfully");
         _galleries = value;
         _updateStatus(LoadingStatus.loaded);
       },
       onError: (error) {
+        if (rootAlbumId != _rootAlbumId) return;
         _log.warning("Error when retrieving galleries list ($error)");
         _galleries = [];
         _updateStatus(LoadingStatus.notLoaded);

@@ -248,10 +248,12 @@ class PushNotificationProvider extends ChangeNotifier {
 
   /// Topics the device should be subscribed to according to the login state
   /// and the notification preferences. Empty when nobody is logged in, the
-  /// logged user is not a member, or the preferences are not loaded yet.
+  /// logged user is not a member, in the demo, or the preferences are not
+  /// loaded yet.
   Set<String> _computeDesiredTopics() {
     final LoginProvider? loginProvider = _loginProvider;
-    if (!_preferencesLoaded || loginProvider == null || !loginProvider.isMember) {
+    // the demo instance sends no notification, and its event/bike ids would collide with the production topics
+    if (!_preferencesLoaded || loginProvider == null || !loginProvider.isMember || loginProvider.isDemo) {
       return {};
     }
     final Set<String> topics = {};

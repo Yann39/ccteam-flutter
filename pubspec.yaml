@@ -55,6 +55,9 @@ dependencies:
   # Cropping images
   crop_your_image: ^2.0.1
 
+  # Encoding the cropped avatars (already used by crop_your_image)
+  image: ^4.12.0
+
   # Markdown text interpreter
   flutter_markdown_plus: ^1.0.12
 
@@ -94,6 +97,10 @@ dev_dependencies:
 
   # Required for a Flutter project that includes integration tests
   integration_test:
+    sdk: flutter
+
+  # Driver of the screenshots test (test_driver/screenshots.dart), runs on the computer
+  flutter_driver:
     sdk: flutter
 
   # Contains a set of recommended lints for Flutter code

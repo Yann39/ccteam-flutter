@@ -27,6 +27,7 @@ import 'package:ccteam/providers/member_creation_provider.dart';
 import 'package:ccteam/providers/member_detail_provider.dart';
 import 'package:ccteam/providers/member_list_provider.dart';
 import 'package:ccteam/providers/message_provider.dart';
+import 'package:ccteam/utils/constants.dart';
 import 'package:ccteam/utils/custom_icons.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/string_utils.dart';
@@ -327,10 +328,15 @@ class _AddEditMemberState extends State<AddEditMember> {
       initialValue: _memberCreationProvider.currentMember.riderNumber?.toString(),
     );
 
+    // the demo role is not given from the app, it is only shown on the demo account itself
+    final List<MemberRole> _roles = MemberRole.values
+        .where((MemberRole role) => role != MemberRole.ROLE_DEMO || role == _memberCreationProvider.currentMember.role)
+        .toList();
+
     final _roleField = DropdownButtonFormField<MemberRole>(
       decoration: const InputDecoration(icon: Icon(Icons.enhanced_encryption), labelText: AppString.memberRole),
       initialValue: _memberCreationProvider.currentMember.role,
-      items: MemberRole.values.map((MemberRole role) {
+      items: _roles.map((MemberRole role) {
         String label = "";
         switch (role) {
           case MemberRole.ROLE_USER:
@@ -344,6 +350,10 @@ class _AddEditMemberState extends State<AddEditMember> {
             break;
           case MemberRole.ROLE_ADMIN:
             label = AppString.memberRoleAdmin;
+            break;
+          case MemberRole.ROLE_DEMO:
+            // the demo account acts as an admin, shown as such on the screenshots of the documentation
+            label = SCREENSHOTS ? AppString.memberRoleAdmin : AppString.memberRoleDemo;
             break;
         }
         return DropdownMenuItem<MemberRole>(
@@ -379,7 +389,7 @@ class _AddEditMemberState extends State<AddEditMember> {
       onChanged: (BoardRole? newValue) => setState(() => _selectedBoardRole = newValue),
     );
 
-    final bool isAdmin = _loginProvider.loggedMember?.role == MemberRole.ROLE_ADMIN;
+    final bool isAdmin = _loginProvider.isAdmin;
 
     return FormScaffold(
       title: AppString.profileEdit,

@@ -67,13 +67,20 @@ It also allows members to manage their profiles, bikes, lap records, and organiz
 ![Account page screenshot](doc/account.jpg "Account page")
 ![Account statistics page screenshot](doc/account_statistics.jpg "Account statistics page")
 ![Edit profile page screenshot](doc/edit_profile.jpg "Edit profile page")
+![Edit avatar page screenshot](doc/edit_avatar.jpg "Edit avatar page")
 ![Lap times page screenshot](doc/chronos.jpg "Lap times page")
 ![Lap time detail page screenshot](doc/chrono_detail.jpg "Lap time detail page")
 ![Events page screenshot](doc/events.jpg "Events page")
 ![Event details page screenshot](doc/event_detail.jpg "Event detail page")
+![Register events page screenshot](doc/register_events.jpg "Register events page")
 ![Members page screenshot](doc/members.jpg "Members page")
 ![Member details page screenshot](doc/member_detail.jpg "Member detail page")
 ![Tracks page screenshot](doc/tracks.jpg "Tracks page")
+![Bikes page screenshot](doc/bikes.jpg "Bikes page")
+![Bike detail page screenshot](doc/bike_detail.jpg "Bike detail page")
+![Bike equipment page screenshot](doc/bike_equipment.jpg "Bike equipment page")
+![Bike maintenance page screenshot](doc/bike_maintenance.jpg "Bike maintenance page")
+![Bike maintenance history page screenshot](doc/maintenance_history.jpg "Bike maintenance history page")
 ![Track details page screenshot](doc/track_detail.jpg "Track detail page")
 ![Photo gallery page screenshot](doc/gallery.jpg "Photo gallery page")
 
@@ -182,6 +189,22 @@ For local emulator with local backend :
 flutter run lib/main.dart --dart-define=API_BASE_URL=http://10.0.2.2:5001/ccteam-gql --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
 ```
 
+To offer the public demo (the _Try the demo_ button on the login screen), also set `DEMO_API_BASE_URL` to the
+demo instance of the backend (see the _Demo instance_ section of the backend README). The button is hidden when
+it is not set. `LYCHEE_DEMO_ROOT_ALBUM_ID` is the Lychee album of the demo, its sub-albums are the galleries of the
+demo :
+
+```bash
+flutter run lib/main.dart --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx --dart-define=LYCHEE_DEMO_ROOT_ALBUM_ID=yyyyyyyyyy
+```
+
+The demo account sees every screen, forms included, but nothing is saved: the demo backend refuses every write and
+the app tells the user that the action is not available in the demo. Push notifications are disabled in the demo.
+
+The demo never shows the real club photos: its galleries come from an album of its own on Lychee, outside the album
+of the club (otherwise the club would see it among its galleries), public like it since the app reads it without
+logging in. Without `LYCHEE_DEMO_ROOT_ALBUM_ID`, the galleries tab of the demo only says that they are not available.
+
 To deploy the app in release mode :
 
 ```bash
@@ -216,11 +239,13 @@ This is read by the _build.gradle_ file (drives the Play Store + Android system 
 Build the application bundle :
 
 ```bash
-flutter build appbundle --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx
+flutter build appbundle --dart-define=API_BASE_URL=https://ccteam.example.com/ccteam-gql --dart-define=DEMO_API_BASE_URL=https://ccteam.example.com/ccteam-gql-demo --dart-define=LYCHEE_BASE_URL=https://lychee.example.com/ --dart-define=LYCHEE_ROOT_ALBUM_ID=xxxxxxxxxx --dart-define=LYCHEE_DEMO_ROOT_ALBUM_ID=yyyyyyyyyy
 ```
 
 > [!important]
 > Don't forget to set the API_BASE_URL, LYCHEE_BASE_URL and LYCHEE_ROOT_ALBUM_ID environment variables when building the app for release, otherwise the app won't work properly.
+> `DEMO_API_BASE_URL` is optional, without it the release has no demo. `LYCHEE_DEMO_ROOT_ALBUM_ID` is optional too,
+> without it the demo has no gallery.
 
 Then, you can upload the generated AAB file to the Google Play Console and follow the instructions to publish your app.
 
@@ -233,6 +258,40 @@ To run integration tests :
 ```
 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/login_test.dart
 ```
+
+## Screenshots of the documentation
+
+The screenshots of this README and of the website are taken automatically, on the demo, by
+_integration_test/screenshots_test.dart_: the app goes through its screens by itself, and on each screen the driver
+(_test_driver/screenshots.dart_, on the computer) saves a PNG of the whole screen of the device with `adb`, status and
+navigation bars included. Meanwhile, the status bar is in the demo mode of Android (12:00, full battery and wifi, no
+mobile network nor notification icon).
+
+Copy _screenshots.example.json_ to _screenshots.json_ (ignored by git) and fill in the `--dart-define` values, start
+an emulator, then :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tool\screenshots.ps1
+```
+
+The screenshots land in _screenshots/&lt;emulator&gt;/_ (ignored by git), whose previous screenshots are deleted first:
+
+- the PNGs of the device, at full size;
+- _doc/_: the same as JPGs 277 pixels wide, the size of the screenshots of _doc/_ in this repository (`-DocWidth` to
+  change it);
+- _site/_: the same as JPGs at full size, for the website, which resizes them itself.
+
+The Galaxy S25 emulator (1080 × 2340) gives the proportions of the screenshots of _doc/_. With several devices
+connected, pick one with `-Device emulator-5554` (see `adb devices`).
+
+The app is built in debug mode with `SCREENSHOTS=true`: no debug banner, and no mark of the demo (corner ribbon,
+notice of the drawer, "Quitter la démo"), the demo account showing as the admin it acts as. `flutter drive` installs this
+build over the debug app of the device (_net.ccteam.dev_) and uninstalls it at the end: the debug app is no longer on
+the device afterwards, with its session, `flutter run` installs it again. The Play Store app (_net.ccteam_) is not
+touched. Each screenshot waits for the images of the screen (avatars, photos), downloaded again on each run.
+
+The test finds its way by texts and icons (_Barcelone - Circuit de Catalunya_, _Lédenon_, _Julien Rochat_, the
+_YZF-R6_ of the demo account...): a change of the screens or of the demo data may need a change of the test.
 
 # Data privacy
 

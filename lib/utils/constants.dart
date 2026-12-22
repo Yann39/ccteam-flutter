@@ -27,6 +27,8 @@ const String TEST_INVALID_JWT = 'aBcDeFgHijKlmNOpQrSTuVWxYz';
 
 const String API_OLD_ROOT_URL = 'obfuscated';
 const String API_BASE_URL = String.fromEnvironment('API_BASE_URL');
+// URL of the public demo instance of the backend, the "try the demo" button is hidden when it is not set
+const String DEMO_API_BASE_URL = String.fromEnvironment('DEMO_API_BASE_URL');
 
 const String SERVER_AVATAR_FOLDER = 'avatars/';
 const String SERVER_PHOTOS_FOLDER = 'photos/';
@@ -41,10 +43,17 @@ const String API_CONFIRM_EMAIL_ENDPOINT = '/rest/confirmEmail';
 const String API_COMPLETE_REGISTRATION_ENDPOINT = '/rest/completeRegistration';
 const String API_AUTHENTICATE_ENDPOINT = '/rest/authenticate';
 const String API_VERIFY_DEVICE_ENDPOINT = '/rest/verifyDevice';
+const String API_DEMO_LOGIN_ENDPOINT = '/rest/demoLogin';
 
 const String LYCHEE_BASE_URL = String.fromEnvironment('LYCHEE_BASE_URL');
 const String LYCHEE_ALBUM_ENDPOINT = '/api/v2/Album';
 const String LYCHEE_ROOT_ALBUM_ID = String.fromEnvironment('LYCHEE_ROOT_ALBUM_ID');
+// Lychee album of the demo, its sub-albums are the galleries of the demo (no gallery in the demo when it is not set)
+const String LYCHEE_DEMO_ROOT_ALBUM_ID = String.fromEnvironment('LYCHEE_DEMO_ROOT_ALBUM_ID');
+
+// Set by tool/screenshots.ps1 only: the screenshots of the documentation are taken on the demo, without the debug
+// banner nor the marks of the demo (corner ribbon, notice of the drawer, demo role)
+const bool SCREENSHOTS = bool.fromEnvironment('SCREENSHOTS');
 
 const String DATE_FORMAT = 'dd/MM/yyyy HH:mm';
 const String DATE_FORMAT_TXT = 'dd MMM yyyy HH:mm';

@@ -18,6 +18,7 @@
  */
 
 import 'package:ccteam/providers/login_provider.dart';
+import 'package:ccteam/utils/app_environment.dart';
 import 'package:ccteam/utils/enums.dart';
 import 'package:ccteam/utils/string_utils.dart';
 import 'package:ccteam/utils/strings.dart';
@@ -116,6 +117,35 @@ class _EmailFormState extends State<EmailForm> {
       child: Text(AppString.createAccount, style: TextStyle(color: Colors.blue[900])),
     );
 
+    // "ou" separator, keeps the demo apart from the login of the members
+    final _orSeparator = Row(
+      children: <Widget>[
+        const Expanded(child: Divider(color: Colors.black26)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          child: Text(AppString.or, style: TextStyle(color: Colors.black54)),
+        ),
+        const Expanded(child: Divider(color: Colors.black26)),
+      ],
+    );
+
+    // public read-only demo, straight in without e-mail nor passcode (only when this build knows a demo instance), in
+    // red but not filled, so that "Continuer" stays the main action
+    final _tryDemoButton = OutlinedButton.icon(
+      key: Key('tryDemoButton'),
+      style: OutlinedButton.styleFrom(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        side: BorderSide(color: Colors.black26),
+        padding: EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 12.0),
+        backgroundColor: Colors.black12,
+      ),
+      onPressed: () {
+        FocusScope.of(context).unfocus();
+        _loginProvider.loginDemo();
+      },
+      label: Text(AppString.tryDemo, style: TextStyle(color: Colors.white)),
+    );
+
     return Form(
       autovalidateMode: AutovalidateMode.disabled,
       key: _emailFormKey,
@@ -127,7 +157,11 @@ class _EmailFormState extends State<EmailForm> {
           textAlign: TextAlign.center,
         ),
         body: _emailField,
-        actions: <Widget>[_emailContinueButton, _createAccountButton],
+        actions: <Widget>[
+          _emailContinueButton,
+          _createAccountButton,
+          if (AppEnvironment.isDemoAvailable) ...<Widget>[_orSeparator, const SizedBox(height: 8.0), _tryDemoButton],
+        ],
       ),
     );
   }

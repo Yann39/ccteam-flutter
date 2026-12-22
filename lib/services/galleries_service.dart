@@ -56,12 +56,13 @@ class GalleriesService {
     return null;
   }
 
-  /// Fetch the galleries of [LYCHEE_ROOT_ALBUM_ID].
-  Future<List<Gallery>> fetchGalleries() async {
-    if (LYCHEE_ROOT_ALBUM_ID.isEmpty) {
+  /// Fetch the galleries, the sub-albums of the Lychee album [rootAlbumId]
+  /// ([LYCHEE_ROOT_ALBUM_ID], or [LYCHEE_DEMO_ROOT_ALBUM_ID] in the demo).
+  Future<List<Gallery>> fetchGalleries(String rootAlbumId) async {
+    if (rootAlbumId.isEmpty) {
       throw Exception(
-        'LYCHEE_ROOT_ALBUM_ID is not configured — '
-        'pass it at build time via --dart-define=LYCHEE_ROOT_ALBUM_ID=…',
+        'The Lychee album is not configured — '
+        'pass it at build time via --dart-define=LYCHEE_ROOT_ALBUM_ID=… (LYCHEE_DEMO_ROOT_ALBUM_ID for the demo)',
       );
     }
 
@@ -76,7 +77,7 @@ class GalleriesService {
     final response = await http.get(
       Uri.parse(
         LYCHEE_BASE_URL + LYCHEE_ALBUM_ENDPOINT,
-      ).replace(queryParameters: {'album_id': LYCHEE_ROOT_ALBUM_ID}),
+      ).replace(queryParameters: {'album_id': rootAlbumId}),
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
@@ -112,9 +113,9 @@ class GalleriesService {
     } else if (response.statusCode == 401 || response.statusCode == 419) {
       // if session expired, clear cookies and retry once
       _cookies.clear();
-      return fetchGalleries();
+      return fetchGalleries(rootAlbumId);
     } else {
-      throw Exception('Failed to fetch sub-albums of $LYCHEE_ROOT_ALBUM_ID: ${response.statusCode}');
+      throw Exception('Failed to fetch sub-albums of $rootAlbumId: ${response.statusCode}');
     }
   }
 

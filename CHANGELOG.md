@@ -1,12 +1,20 @@
-# 1.3.4
+# 1.4.0
 
 in progress
 
+- Added a "Try the demo" button on the login screen, opening a read-only demo with fictitious data, without e-mail
+  nor passcode (only when the app is built with `DEMO_API_BASE_URL`). The demo shows galleries of its own Lychee
+  album, never the club photos (only when the app is built with `LYCHEE_DEMO_ROOT_ALBUM_ID`)
 - Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events, members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
 - Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
-- Fixed the event, member, lap record and bike pages showing values that were not saved, after a failed save or after cancelling the edit form (for instance a bike brand picked then cancelled)
+- Fixed the event, member, lap record and bike pages showing the entered values when the save failed, and the brand of a bike or the bike of a lap record picked in a cancelled edit
 - Fixed a double tap on the save button of the bike and member forms sending the form twice
 - Fixed a possible crash when opening the edit form of a news item
+- Fixed the avatars always saved as PNG, much heavier than needed for a photo, with the name (and so the type) of the
+  original image: they are now JPEG images compressed once (PNG only when they have transparent pixels), without the
+  metadata of the original photo (GPS position...), and the name follows the actual format
+- Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
+  on an Android emulator (see the README)
 
 # 1.3.3
 
