@@ -210,7 +210,8 @@ class BikeUsagePieChart extends StatelessWidget {
   }
 }
 
-/// Bar chart of past participations per year. Bars use a teal/blue
+/// Bar chart of past participations per year. The bars share the whole
+/// width, with just a thin gap between them. They use a teal/blue
 /// gradient (matches the "Roulages effectués" icon a few rows above);
 /// the X axis is the year, the Y axis is hidden — counts are rendered
 /// as small tooltips directly above each bar so the user reads the
@@ -222,6 +223,9 @@ class EventsPerYearBarChart extends StatelessWidget {
 
   /// Bottom and top colors of the bars gradient, blue to teal when not given.
   final List<Color>? colors;
+
+  /// Space between two bars.
+  static const double _barGap = 3.0;
 
   @override
   Widget build(BuildContext context) {
@@ -244,16 +248,94 @@ class EventsPerYearBarChart extends StatelessWidget {
     // tallest bar without clipping
     final double maxY = (maxCount + 1).toDouble();
 
-    final List<BarChartGroupData> groups = <BarChartGroupData>[];
-    for (int i = 0; i < filled.length; i++) {
-      final YearlyParticipation e = filled[i];
-      groups.add(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12.0, 16.0, 12.0, 14.0),
+      child: SizedBox(
+        height: 130,
+        child: LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) => BarChart(
+            BarChartData(
+              alignment: BarChartAlignment.center,
+              groupsSpace: _barGap,
+              maxY: maxY,
+              barGroups: _buildBars(filled, (constraints.maxWidth - _barGap * (filled.length - 1)) / filled.length),
+              gridData: const FlGridData(show: false),
+              borderData: FlBorderData(show: false),
+              titlesData: FlTitlesData(
+                show: true,
+                leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    // Years are rendered vertically (bottom-to-top) so
+                    // the labels don't collide when many years make the
+                    // bars narrow. `reservedSize` accommodates the rotated
+                    // text height, ~32 px is enough for "YYYY" at 11 px.
+                    reservedSize: 36.0,
+                    getTitlesWidget: (double value, TitleMeta meta) {
+                      final int idx = value.toInt();
+                      if (idx < 0 || idx >= filled.length) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 6.0),
+                        child: RotatedBox(
+                          quarterTurns: 3,
+                          child: Text(
+                            filled[idx].year.toString(),
+                            style: TextStyle(
+                              color: Colors.black.withAlpha(180),
+                              fontSize: 11.0,
+                              fontWeight: FontWeight.w600,
+                              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              // tooltip is rendered as the "always-on" count label above
+              // each bar — no need for interactive tooltips on tap
+              barTouchData: BarTouchData(
+                enabled: false,
+                touchTooltipData: BarTouchTooltipData(
+                  getTooltipColor: (_) => Colors.transparent,
+                  tooltipPadding: EdgeInsets.zero,
+                  tooltipMargin: 4.0,
+                  getTooltipItem: (group, groupIdx, rod, rodIdx) {
+                    return BarTooltipItem(
+                      rod.toY.toInt().toString(),
+                      TextStyle(
+                        color: Colors.black.withAlpha(220),
+                        fontSize: 11.0,
+                        fontWeight: FontWeight.bold,
+                        fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            duration: const Duration(milliseconds: 600),
+            curve: Curves.easeOutCubic,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// One bar of [width] per year, with its count above it (none for a year without any).
+  List<BarChartGroupData> _buildBars(List<YearlyParticipation> years, double width) {
+    return <BarChartGroupData>[
+      for (int i = 0; i < years.length; i++)
         BarChartGroupData(
           x: i,
           barRods: <BarChartRodData>[
             BarChartRodData(
-              toY: e.count.toDouble(),
-              width: 18.0,
+              toY: years[i].count.toDouble(),
+              width: width,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(4.0)),
               gradient: LinearGradient(
                 begin: Alignment.bottomCenter,
@@ -262,84 +344,9 @@ class EventsPerYearBarChart extends StatelessWidget {
               ),
             ),
           ],
-          showingTooltipIndicators: e.count > 0 ? const <int>[0] : const <int>[],
+          showingTooltipIndicators: years[i].count > 0 ? const <int>[0] : const <int>[],
         ),
-      );
-    }
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12.0, 16.0, 12.0, 14.0),
-      child: SizedBox(
-        height: 130,
-        child: BarChart(
-          BarChartData(
-            alignment: BarChartAlignment.spaceAround,
-            maxY: maxY,
-            barGroups: groups,
-            gridData: const FlGridData(show: false),
-            borderData: FlBorderData(show: false),
-            titlesData: FlTitlesData(
-              show: true,
-              leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              bottomTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  // Years are rendered vertically (bottom-to-top) so
-                  // bars can stay close together without the labels
-                  // colliding. `reservedSize` accommodates the rotated
-                  // text height — ~32 px is enough for "YYYY" at 11 px.
-                  reservedSize: 36.0,
-                  getTitlesWidget: (double value, TitleMeta meta) {
-                    final int idx = value.toInt();
-                    if (idx < 0 || idx >= filled.length) return const SizedBox.shrink();
-                    return Padding(
-                      padding: const EdgeInsets.only(top: 6.0),
-                      child: RotatedBox(
-                        quarterTurns: 3,
-                        child: Text(
-                          filled[idx].year.toString(),
-                          style: TextStyle(
-                            color: Colors.black.withAlpha(180),
-                            fontSize: 11.0,
-                            fontWeight: FontWeight.w600,
-                            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ),
-            // tooltip is rendered as the "always-on" count label above
-            // each bar — no need for interactive tooltips on tap
-            barTouchData: BarTouchData(
-              enabled: false,
-              touchTooltipData: BarTouchTooltipData(
-                getTooltipColor: (_) => Colors.transparent,
-                tooltipPadding: EdgeInsets.zero,
-                tooltipMargin: 4.0,
-                getTooltipItem: (group, groupIdx, rod, rodIdx) {
-                  return BarTooltipItem(
-                    rod.toY.toInt().toString(),
-                    TextStyle(
-                      color: Colors.black.withAlpha(220),
-                      fontSize: 11.0,
-                      fontWeight: FontWeight.bold,
-                      fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeOutCubic,
-        ),
-      ),
-    );
+    ];
   }
 }
 
