@@ -47,9 +47,11 @@ It also allows members to manage their profiles, bikes, lap records, and organiz
 - **Admin functionalities** (also have member functionalities) :
   - Manage news, events, members and tracks (create / edit / delete).
   - Manage membership status and board roles of members.
+  - Describe the club (history, founding year, website) on the club page.
 
 - **Member functionalities**:
   - View news, events, members and tracks details (lap records, bike servicing, etc.).
+  - View the club page: the org chart of its board, its history and its statistics (members, events and rides per year, circuits visited).
   - Manage their profile (avatar, contact details, etc.).
   - Manage their bikes, including specifications, equipment, and servicing records.
   - Organize their riding sessions by joining or leaving sessions.

@@ -102,6 +102,16 @@ void main() {
     await _back(tester); // account
     await _back(tester); // home
 
+    // club page, one screenshot per tab (the charts of the members and of the rides per year are shown by default)
+    await _openDrawer(tester);
+    await _open(tester, find.text(AppString.clubTitle));
+    await _screenshot(tester, 'club');
+    await _openTab(tester, find.text(AppString.clubOrgChart), of: find.byType(TabBar));
+    await _screenshot(tester, 'club_org_chart');
+    await _openTab(tester, find.text(AppString.statistics), of: find.byType(TabBar));
+    await _screenshot(tester, 'club_statistics');
+    await _back(tester);
+
     // events, lap records and bikes of the demo account
     await _openDrawer(tester);
     await _open(tester, find.text(AppString.myTrackEvents));

@@ -25,6 +25,7 @@ import 'package:ccteam/providers/change_passcode_provider.dart';
 import 'package:ccteam/providers/circuit_creation_provider.dart';
 import 'package:ccteam/providers/circuit_detail_provider.dart';
 import 'package:ccteam/providers/circuit_list_provider.dart';
+import 'package:ccteam/providers/club_provider.dart';
 import 'package:ccteam/providers/country_list_provider.dart';
 import 'package:ccteam/providers/event_creation_provider.dart';
 import 'package:ccteam/providers/event_detail_provider.dart';
@@ -57,7 +58,9 @@ import 'package:ccteam/ui/laprecord/chrono_detail.dart';
 import 'package:ccteam/ui/laprecord/member_chronos.dart';
 import 'package:ccteam/ui/main/about.dart';
 import 'package:ccteam/ui/main/change_passcode.dart';
+import 'package:ccteam/ui/main/club_page.dart';
 import 'package:ccteam/ui/main/edit_avatar.dart';
+import 'package:ccteam/ui/main/edit_club.dart';
 import 'package:ccteam/ui/main/home.dart';
 import 'package:ccteam/ui/main/image_crop.dart';
 import 'package:ccteam/ui/main/my_account.dart';
@@ -183,6 +186,13 @@ void main() async {
         ChangeNotifierProxyProvider2<MessageProvider, LoginProvider, BikeEquipmentProvider>(
           create: (context) => BikeEquipmentProvider(),
           update: (context, messageProvider, loginProvider, bikeEquipmentProvider) => bikeEquipmentProvider!
+            ..updateMessageProvider(messageProvider)
+            ..updateLoginProvider(loginProvider),
+        ),
+        // club page, loaded each time it opens
+        ChangeNotifierProxyProvider2<MessageProvider, LoginProvider, ClubProvider>(
+          create: (context) => ClubProvider(),
+          update: (context, messageProvider, loginProvider, clubProvider) => clubProvider!
             ..updateMessageProvider(messageProvider)
             ..updateLoginProvider(loginProvider),
         ),
@@ -354,6 +364,8 @@ class CCTeamApp extends StatelessWidget {
           '/notificationSettings': (context) => const NotificationSettings(),
           '/trustedDevices': (context) => const TrustedDevices(),
           '/about': (context) => const About(),
+          '/club': (context) => const ClubPage(),
+          '/editClub': (context) => const EditClub(),
           '/addEditNews': (context) => AddEditNews(),
           '/addEditEvent': (context) => AddEditEvent(),
           '/addEditMember': (context) => AddEditMember(),

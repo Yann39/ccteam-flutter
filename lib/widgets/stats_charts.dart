@@ -216,9 +216,12 @@ class BikeUsagePieChart extends StatelessWidget {
 /// as small tooltips directly above each bar so the user reads the
 /// figure without an axis lookup.
 class EventsPerYearBarChart extends StatelessWidget {
-  const EventsPerYearBarChart({Key? key, required this.entries}) : super(key: key);
+  const EventsPerYearBarChart({Key? key, required this.entries, this.colors}) : super(key: key);
 
   final List<YearlyParticipation> entries;
+
+  /// Bottom and top colors of the bars gradient, blue to teal when not given.
+  final List<Color>? colors;
 
   @override
   Widget build(BuildContext context) {
@@ -255,7 +258,7 @@ class EventsPerYearBarChart extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
-                colors: <Color>[Colors.blue[700]!, Colors.teal[400]!],
+                colors: colors ?? <Color>[Colors.blue[700]!, Colors.teal[400]!],
               ),
             ),
           ],

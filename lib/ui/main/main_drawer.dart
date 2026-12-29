@@ -126,6 +126,16 @@ class MainDrawer extends StatelessWidget {
                       Navigator.pushNamed(context, '/myAccount');
                     },
                   ),
+                  if (_loginProvider.canView)
+                    ListTile(
+                      leading: Icon(Icons.groups, color: Colors.red[700]),
+                      trailing: Icon(Icons.arrow_right, color: Colors.black),
+                      title: Text(AppString.clubTitle, style: TextStyle(color: Colors.black)),
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.pushNamed(context, '/club');
+                      },
+                    ),
                   if (_loginProvider.isMember) Divider(color: Colors.white60),
                   if (_loginProvider.isMember) ListTile(
                     leading: Icon(Icons.event, color: Colors.purple[600]),

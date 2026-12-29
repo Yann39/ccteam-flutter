@@ -765,6 +765,35 @@ class AppString {
   static const String statsNextRideTomorrow = 'Demain';
   static const String statsNextRideInDays = 'Dans {0} jours';
   static const String statsNoUpcomingRide = 'Aucun roulage prévu — inscrivez-vous !';
+
+  // Club page
+  static const String clubTitle = 'Le club';
+  static const String clubFoundedIn = 'Fondé en {0}';
+  static const String clubOrgChart = 'Organigramme';
+  static const String clubMembers = 'Les membres';
+  static const String clubMembersCount = '{0} membres';
+  static const String clubNoBoard = 'Aucun membre du bureau pour le moment.';
+  static const String clubNoBoardAdminHint = 'Le rôle de chacun se choisit dans la modification du membre.';
+  static const String clubTabHistory = 'Histoire';
+  static const String clubNoDescription = 'Le club n\'a pas encore de description.';
+  static const String clubAddDescription = 'Ajouter une description';
+  static const String clubEdit = 'Modifier le club';
+  static const String clubSaved = 'Le club a été mis à jour';
+  static const String clubDescription = 'Description';
+  static const String clubDescriptionHint = 'Histoire du club, son esprit, ses activités...';
+  static const String clubFoundedYear = 'Année de fondation';
+  static const String clubFoundedYearHint = 'Par exemple 2014';
+  static const String clubFoundedYearInvalid = 'L\'année doit être comprise entre {0} et {1}';
+  static const String clubWebsite = 'Site web';
+  static const String clubWebsiteHint = 'https://…';
+  static const String clubWebsiteInvalid = 'L\'adresse du site web n\'est pas valide';
+  static const String clubStatsMembers = 'Membres';
+  static const String clubStatsMembersSubtitle = 'en {0}';
+  static const String clubStatsEvents = 'Événements effectués';
+  static const String clubStatsEventsSubtitle = 'depuis {0}';
+  static const String clubStatsRidesSubtitle = 'soit ≈ {0} participants par événement';
+  static const String clubStatsFavoriteCircuit = 'Circuit le plus visité';
+  static const String clubStatsCircuitsVisited = '{0} circuits visités';
   static const String description = 'Description';
   static const String noParticipant = 'Aucun participant';
   static const String profilePhoto = 'Photo de profil';
