@@ -23,6 +23,7 @@ in progress
 - Fixed the logo badge of the bike page header going over the tabs while scrolling, it now shrinks as the header
   collapses (same on the club page)
 - The bars of the charts per year now take the whole width, with just a thin gap between them
+- Fixed the links in the content of a news item doing nothing when tapped
 
 # 1.3.3
 

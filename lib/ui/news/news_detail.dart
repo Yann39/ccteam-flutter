@@ -375,6 +375,7 @@ class NewsDetail extends StatelessWidget {
                   child: Markdown(
                     padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 24.0),
                     data: news.content ?? "",
+                    onTapLink: (_, String? href, __) => AppUtils.openMarkdownLink(href),
                     styleSheet: MarkdownStyleSheet.fromTheme(
                       ThemeData(
                         textTheme: const TextTheme(bodyMedium: TextStyle(fontSize: 14.0, color: Colors.black87)),

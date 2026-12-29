@@ -51,6 +51,14 @@ class AppUtils {
     }
   }
 
+  /// Open the [href] of a link tapped in a Markdown content, a web address (its scheme can be missing) or an e-mail
+  /// address (`mailto:`). Any other link is ignored.
+  static void openMarkdownLink(String? href) {
+    if (href == null || href.isEmpty) return;
+    final String url = href.contains(':') ? href : 'https://$href';
+    if (const <String>['http', 'https', 'mailto'].contains(Uri.tryParse(url)?.scheme)) launchURL(url);
+  }
+
   /// Launch mailto link for the specified [email].
   static Future<void> mailTo(String email) async {
     final Uri uri = Uri(scheme: 'mailto', path: email);
