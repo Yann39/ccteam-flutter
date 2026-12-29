@@ -443,10 +443,7 @@ class _ClubPageState extends State<ClubPage> with SingleTickerProviderStateMixin
           ),
           _buildChart(
             _showMembersChart,
-            EventsPerYearBarChart(
-              entries: stats.membersPerYear,
-              colors: <Color>[Colors.amber[800]!, Colors.yellow[600]!],
-            ),
+            YearlyCountLineChart(entries: stats.membersPerYear, color: Colors.amber[800]!),
           ),
           _buildDivider(),
           _buildStatRow(

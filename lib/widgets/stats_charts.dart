@@ -210,6 +210,33 @@ class BikeUsagePieChart extends StatelessWidget {
   }
 }
 
+/// Style of the count written above each year of the charts per year.
+final TextStyle _yearCountStyle = TextStyle(
+  color: Colors.black.withAlpha(220),
+  fontSize: 11.0,
+  fontWeight: FontWeight.bold,
+  fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+);
+
+/// Label of a [year] under the charts per year, written vertically.
+Widget _yearLabel(int year) {
+  return Padding(
+    padding: const EdgeInsets.only(top: 6.0),
+    child: RotatedBox(
+      quarterTurns: 3,
+      child: Text(
+        year.toString(),
+        style: TextStyle(
+          color: Colors.black.withAlpha(180),
+          fontSize: 11.0,
+          fontWeight: FontWeight.w600,
+          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+        ),
+      ),
+    ),
+  );
+}
+
 /// Bar chart of past participations per year. The bars share the whole
 /// width, with just a thin gap between them. They use a teal/blue
 /// gradient (matches the "Roulages effectués" icon a few rows above);
@@ -277,21 +304,7 @@ class EventsPerYearBarChart extends StatelessWidget {
                     getTitlesWidget: (double value, TitleMeta meta) {
                       final int idx = value.toInt();
                       if (idx < 0 || idx >= filled.length) return const SizedBox.shrink();
-                      return Padding(
-                        padding: const EdgeInsets.only(top: 6.0),
-                        child: RotatedBox(
-                          quarterTurns: 3,
-                          child: Text(
-                            filled[idx].year.toString(),
-                            style: TextStyle(
-                              color: Colors.black.withAlpha(180),
-                              fontSize: 11.0,
-                              fontWeight: FontWeight.w600,
-                              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                            ),
-                          ),
-                        ),
-                      );
+                      return _yearLabel(filled[idx].year);
                     },
                   ),
                 ),
@@ -305,15 +318,7 @@ class EventsPerYearBarChart extends StatelessWidget {
                   tooltipPadding: EdgeInsets.zero,
                   tooltipMargin: 4.0,
                   getTooltipItem: (group, groupIdx, rod, rodIdx) {
-                    return BarTooltipItem(
-                      rod.toY.toInt().toString(),
-                      TextStyle(
-                        color: Colors.black.withAlpha(220),
-                        fontSize: 11.0,
-                        fontWeight: FontWeight.bold,
-                        fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                      ),
-                    );
+                    return BarTooltipItem(rod.toY.toInt().toString(), _yearCountStyle);
                   },
                 ),
               ),
@@ -347,6 +352,103 @@ class EventsPerYearBarChart extends StatelessWidget {
           showingTooltipIndicators: years[i].count > 0 ? const <int>[0] : const <int>[],
         ),
     ];
+  }
+}
+
+/// Line chart of a count per year, for a level that evolves (the members of
+/// the club) rather than a yearly total. Same layout as the
+/// [EventsPerYearBarChart]: the years below, no Y axis, the count above each
+/// dot. The Y axis starts at 0, so that the slope is not exaggerated.
+///
+/// A year missing from [entries] gets no dot, the line goes straight to the
+/// next one: the count is unknown, not 0.
+class YearlyCountLineChart extends StatelessWidget {
+  const YearlyCountLineChart({Key? key, required this.entries, required this.color}) : super(key: key);
+
+  /// The counts, sorted by year.
+  final List<YearlyParticipation> entries;
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    // a single dot isn't a trend, the row above already gives the figure
+    if (entries.length < 2) return const SizedBox.shrink();
+
+    final List<FlSpot> spots = <FlSpot>[for (final e in entries) FlSpot(e.year.toDouble(), e.count.toDouble())];
+    final int maxCount = entries.fold<int>(0, (m, e) => e.count > m ? e.count : m);
+    // room on the sides for the labels of the first and last years
+    final double margin = (spots.last.x - spots.first.x) * 0.04;
+
+    final LineChartBarData line = LineChartBarData(
+      spots: spots,
+      color: color,
+      barWidth: 2.5,
+      isStrokeCapRound: true,
+      dotData: FlDotData(
+        getDotPainter: (spot, percent, bar, index) =>
+            FlDotCirclePainter(radius: 3.5, color: color, strokeWidth: 1.5, strokeColor: Colors.white),
+      ),
+      belowBarData: BarAreaData(
+        show: true,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[color.withValues(alpha: 0.35), color.withValues(alpha: 0.02)],
+        ),
+      ),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12.0, 16.0, 12.0, 14.0),
+      child: SizedBox(
+        height: 130,
+        child: LineChart(
+          LineChartData(
+            minX: spots.first.x - margin,
+            maxX: spots.last.x + margin,
+            minY: 0,
+            maxY: math.max(maxCount * 1.1, 1.0),
+            lineBarsData: <LineChartBarData>[line],
+            // the count above each dot, always shown
+            showingTooltipIndicators: <ShowingTooltipIndicators>[
+              for (final spot in spots) ShowingTooltipIndicators(<LineBarSpot>[LineBarSpot(line, 0, spot)]),
+            ],
+            gridData: const FlGridData(show: false),
+            borderData: FlBorderData(show: false),
+            titlesData: FlTitlesData(
+              leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              bottomTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  reservedSize: 36.0,
+                  interval: 1.0,
+                  // whole years only, not the edges of the range
+                  minIncluded: false,
+                  maxIncluded: false,
+                  getTitlesWidget: (double value, TitleMeta meta) => _yearLabel(value.round()),
+                ),
+              ),
+            ),
+            lineTouchData: LineTouchData(
+              enabled: false,
+              touchTooltipData: LineTouchTooltipData(
+                getTooltipColor: (_) => Colors.transparent,
+                tooltipPadding: EdgeInsets.zero,
+                tooltipMargin: 8.0,
+                getTooltipItems: (List<LineBarSpot> spots) => <LineTooltipItem>[
+                  for (final spot in spots) LineTooltipItem(spot.y.toInt().toString(), _yearCountStyle),
+                ],
+              ),
+            ),
+          ),
+          duration: const Duration(milliseconds: 600),
+          curve: Curves.easeOutCubic,
+        ),
+      ),
+    );
   }
 }
 
