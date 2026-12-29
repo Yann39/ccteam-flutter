@@ -35,6 +35,7 @@ import 'package:ccteam/widgets/header_badge.dart';
 import 'package:ccteam/widgets/random_pattern_painter.dart';
 import 'package:ccteam/widgets/stats_charts.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
@@ -321,7 +322,7 @@ class _ClubPageState extends State<ClubPage> with SingleTickerProviderStateMixin
       Padding(
         padding: const EdgeInsets.all(14.0),
         child: description != null && description.isNotEmpty
-            ? Text(description, style: TextStyle(color: Colors.black.withAlpha(204), fontSize: 14.0, height: 1.45))
+            ? _buildMarkdown(description)
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -339,6 +340,38 @@ class _ClubPageState extends State<ClubPage> with SingleTickerProviderStateMixin
                     ),
                 ],
               ),
+      ),
+    );
+  }
+
+  /// The history of the club, written in Markdown like the news. A line break typed in the form is kept as it is.
+  Widget _buildMarkdown(String data) {
+    final Color color = Colors.black.withAlpha(204);
+    final TextStyle text = TextStyle(color: color, fontSize: 14.0, height: 1.45);
+    TextStyle heading(double fontSize) =>
+        TextStyle(color: color, fontSize: fontSize, height: 1.3, fontWeight: FontWeight.bold);
+    return MarkdownBody(
+      data: data,
+      softLineBreak: true,
+      fitContent: false,
+      onTapLink: (_, String? href, __) => AppUtils.openMarkdownLink(href),
+      styleSheet: MarkdownStyleSheet.fromTheme(ThemeData(textTheme: TextTheme(bodyMedium: text))).copyWith(
+        a: TextStyle(color: Colors.blue[800], decoration: TextDecoration.underline),
+        h1: heading(20.0),
+        h2: heading(18.0),
+        h3: heading(16.0),
+        h4: heading(14.0),
+        h5: heading(14.0),
+        h6: heading(14.0),
+        blockSpacing: 10.0,
+        // the default ones are made for a white background, not for the blue card
+        blockquoteDecoration: BoxDecoration(
+          color: Colors.white.withAlpha(120),
+          border: Border(left: BorderSide(color: Colors.blue[700]!, width: 3.0)),
+        ),
+        horizontalRuleDecoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: Colors.white, width: 1.0)),
+        ),
       ),
     );
   }

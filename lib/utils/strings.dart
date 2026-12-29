@@ -781,6 +781,7 @@ class AppString {
   static const String clubSaved = 'Le club a été mis à jour';
   static const String clubDescription = 'Description';
   static const String clubDescriptionHint = 'Histoire du club, son esprit, ses activités...';
+  static const String clubDescriptionHelper = 'Mise en forme Markdown : ## Titre, **gras**, *italique*, - liste';
   static const String clubFoundedYear = 'Année de fondation';
   static const String clubFoundedYearHint = 'Par exemple 2014';
   static const String clubFoundedYearInvalid = 'L\'année doit être comprise entre {0} et {1}';

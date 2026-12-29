@@ -114,6 +114,7 @@ class _EditClubState extends State<EditClub> {
     );
   }
 
+  /// The description, in Markdown.
   Widget _buildDescriptionField() {
     return TextFormField(
       initialValue: _description,
@@ -126,6 +127,8 @@ class _EditClubState extends State<EditClub> {
         icon: Icon(Icons.history_edu),
         labelText: AppString.clubDescription,
         hintText: AppString.clubDescriptionHint,
+        helperText: AppString.clubDescriptionHelper,
+        helperMaxLines: 3,
         alignLabelWithHint: true,
       ),
       onSaved: (value) => _description = value == null || value.trim().isEmpty ? null : value.trim(),
