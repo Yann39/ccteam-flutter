@@ -124,6 +124,7 @@ class HomeStats extends StatelessWidget {
                 Expanded(
                   child: _GroupCard(
                     title: AppString.statsClub,
+                    onHeaderTap: () => Navigator.pushNamed(context, '/club'),
                     rows: <_GroupCardRow>[
                       _GroupCardRow(
                         icon: Icons.people,
@@ -361,7 +362,7 @@ class _GroupCard extends StatelessWidget {
 
   /// Optional tap handler on the card header. When set, the header
   /// becomes interactive (InkWell ripple). Used by "Me" to jump to
-  /// the My account hub.
+  /// the My account hub, and by "The club" to open the club page.
   final VoidCallback? onHeaderTap;
 
   @override

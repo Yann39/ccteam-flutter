@@ -2,6 +2,10 @@
 
 in progress
 
+- Added a club page, opened from the drawer or the "Le club" card of the home page: logo, founding year and link to
+  the website in the header, then three tabs, the history of the club, a small org chart of the board and the
+  members, and statistics (members, events and rides per year, circuits visited). Administrators write the history,
+  the founding year and the website
 - Added a "Try the demo" button on the login screen, opening a read-only demo with fictitious data, without e-mail
   nor passcode (only when the app is built with `DEMO_API_BASE_URL`). The demo shows galleries of its own Lychee
   album, never the club photos (only when the app is built with `LYCHEE_DEMO_ROOT_ALBUM_ID`)
@@ -16,6 +20,8 @@ in progress
 - Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
   on an Android emulator (see the README)
 - Fixed the membership fees of a member not sorted, they are now listed from the most recent year to the oldest
+- Fixed the logo badge of the bike page header going over the tabs while scrolling, it now shrinks as the header
+  collapses (same on the club page)
 
 # 1.3.3
 

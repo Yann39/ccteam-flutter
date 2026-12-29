@@ -45,6 +45,7 @@ import 'package:ccteam/utils/member_stats.dart';
 import 'package:ccteam/utils/string_utils.dart';
 import 'package:ccteam/utils/strings.dart';
 import 'package:ccteam/utils/track_utils.dart';
+import 'package:ccteam/widgets/header_badge.dart';
 import 'package:ccteam/widgets/random_pattern_painter.dart';
 import 'package:ccteam/widgets/restricted_content.dart';
 import 'package:ccteam/widgets/stats_charts.dart';
@@ -555,68 +556,72 @@ class _BikeDetailState extends State<BikeDetail> with SingleTickerProviderStateM
                     );
 
                     // t is 0.0 when completely deployed, 1.0 when completely collapsed
-                    return FlexibleSpaceBar(
-                      expandedTitleScale: 1.0,
-                      // once collapsed, the title shares the toolbar with the actions, keep it clear of them
-                      titlePadding: EdgeInsets.only(
-                        left: 144.0 - t * 88,
-                        right: t * actions.length * kMinInteractiveDimension,
-                        // above the tab bar
-                        bottom: kTextTabBarHeight + 15.0 - t * 11.0,
-                      ),
-                      title: Container(
-                        height: 100.0 - t * 52.0,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          bikeLabel.isEmpty ? AppString.notDefined : bikeLabel,
-                          // size and weight follow the collapse progress
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 24.0 - t * 8.0,
-                            fontWeight: FontWeight.lerp(FontWeight.bold, FontWeight.normal, t),
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: <Widget>[
+                        FlexibleSpaceBar(
+                          expandedTitleScale: 1.0,
+                          // once collapsed, the title shares the toolbar with the actions, keep it clear of them
+                          titlePadding: EdgeInsets.only(
+                            left: 144.0 - t * 88,
+                            right: t * actions.length * kMinInteractiveDimension,
+                            // above the tab bar
+                            bottom: kTextTabBarHeight + 15.0 - t * 11.0,
                           ),
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      background: Stack(
-                        alignment: Alignment.bottomLeft,
-                        fit: StackFit.expand,
-                        children: <Widget>[
-                          // procedurally-generated pattern background, seeded by the bike id
-                          Positioned.fill(
-                            child: CustomPaint(painter: RandomPatternPainter(seed: bike.id ?? 0)),
-                          ),
-                          // dark bottom gradient so the title and name stay readable over the pattern
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment(0.0, 0.5),
-                                end: Alignment(0.0, -0.5),
-                                colors: <Color>[
-                                  Colors.black.withAlpha(179),
-                                  Colors.black.withAlpha(76),
-                                  Colors.transparent,
-                                ],
+                          title: Container(
+                            height: 100.0 - t * 52.0,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              bikeLabel.isEmpty ? AppString.notDefined : bikeLabel,
+                              // size and weight follow the collapse progress
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 24.0 - t * 8.0,
+                                fontWeight: FontWeight.lerp(FontWeight.bold, FontWeight.normal, t),
                               ),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          // white circular badge with the manufacturer logo
-                          Positioned(
-                            bottom: kTextTabBarHeight + 15.0,
-                            left: 15.0,
-                            child: Container(
-                              width: 100.0,
-                              height: 100.0,
-                              padding: const EdgeInsets.all(18.0),
-                              decoration: const ShapeDecoration(shape: CircleBorder(), color: Colors.white),
-                              child: logoPath != null
-                                  ? SvgPicture.asset(logoPath, fit: BoxFit.contain)
-                                  : Icon(CustomIcons.motorbike_plain, color: Colors.deepPurple, size: 48),
-                            ),
+                          background: Stack(
+                            alignment: Alignment.bottomLeft,
+                            fit: StackFit.expand,
+                            children: <Widget>[
+                              // procedurally-generated pattern background, seeded by the bike id
+                              Positioned.fill(
+                                child: CustomPaint(painter: RandomPatternPainter(seed: bike.id ?? 0)),
+                              ),
+                              // dark bottom gradient so the title and name stay readable over the pattern
+                              DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment(0.0, 0.5),
+                                    end: Alignment(0.0, -0.5),
+                                    colors: <Color>[
+                                      Colors.black.withAlpha(179),
+                                      Colors.black.withAlpha(76),
+                                      Colors.transparent,
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                        // white circular badge with the manufacturer logo, above the background so that it shrinks with
+                        // the header instead of sliding under the tabs
+                        Positioned(
+                          bottom: kTextTabBarHeight + 15.0,
+                          left: 15.0,
+                          child: HeaderBadge(
+                            collapsedBy: settings.maxExtent - settings.currentExtent,
+                            padding: 18.0,
+                            child: logoPath != null
+                                ? SvgPicture.asset(logoPath, fit: BoxFit.contain)
+                                : Icon(CustomIcons.motorbike_plain, color: Colors.deepPurple, size: 48),
+                          ),
+                        ),
+                      ],
                     );
                   },
                 ),
