@@ -505,9 +505,10 @@ class LoginProvider extends ChangeNotifier {
             else if (response.statusCode == 417) {
               _setLoginStatus(LoginStatus.OtpStep);
             }
-            // account exist, OTP has been verified, but password has not been created yet
+            // account exist, OTP has been verified, but password has not been created yet: the OTP is required again
+            // to create it, so send a new one
             else if (response.statusCode == 403) {
-              _setLoginStatus(LoginStatus.CreatePasscodeStep);
+              await resendOtp();
             }
             // unexpected status code
             else {
@@ -638,6 +639,7 @@ class LoginProvider extends ChangeNotifier {
                 'otpDate',
                 DateTime.now().millisecondsSinceEpoch.toString(),
               );
+              await _clearStoredOtpTimer();
               // arm a fresh cooldown so the next resend is also rate-limited locally
               _startOtpResendCooldown(_otpResendCooldownSeconds);
               _setLoginStatus(LoginStatus.OtpStep);
@@ -674,6 +676,7 @@ class LoginProvider extends ChangeNotifier {
             }
             // the OTP has been successfully updated but the mail failed to be sent
             else if (response.statusCode == 207) {
+              await _clearStoredOtpTimer();
               _startOtpResendCooldown(_otpResendCooldownSeconds);
               _setLoginStatus(LoginStatus.OtpStep);
               _messageProvider.setMessage(
@@ -756,6 +759,14 @@ class LoginProvider extends ChangeNotifier {
                 MessageType.ERROR,
               );
             }
+            // too many wrong attempts, the OTP is blocked
+            else if (response.statusCode == 429) {
+              _setLoginStatus(LoginStatus.OtpStep);
+              _messageProvider.setMessage(
+                AppString.confirmEmailTooManyAttempts,
+                MessageType.ERROR,
+              );
+            }
             // unexpected status code
             else {
               _log.severe(
@@ -792,15 +803,16 @@ class LoginProvider extends ChangeNotifier {
   Future<void> completeRegistration(String passcode) async {
     _log.info("Completing registration of user $_email");
     await _membersService
-        .completeRegistration(_email!, passcode)
+        .completeRegistration(_email!, passcode, otp!)
         .timeout(Duration(seconds: 10))
         .then(
           (response) async {
             // account has been created successfully
             if (response.statusCode == 200) {
+              otp = null;
               _setLoginStatus(LoginStatus.PasscodeStep);
             }
-            // e-mail address or password is missing from the request
+            // e-mail address, password or OTP is missing from the request
             else if (response.statusCode == 400) {
               _setLoginStatus(LoginStatus.ConfirmPasscodeStep);
               _messageProvider.setMessage(
@@ -813,6 +825,28 @@ class LoginProvider extends ChangeNotifier {
               _setLoginStatus(LoginStatus.ConfirmPasscodeStep);
               _messageProvider.setMessage(
                 AppString.completeRegistrationNoAccountFound,
+                MessageType.ERROR,
+              );
+            }
+            // the account already has a password (a previous attempt succeeded but its response was lost for instance)
+            else if (response.statusCode == 409) {
+              otp = null;
+              _setLoginStatus(LoginStatus.PasscodeStep);
+              _messageProvider.setMessage(
+                AppString.completeRegistrationAlreadyDone,
+                MessageType.WARNING,
+              );
+            }
+            // the OTP has expired, is not the last one sent anymore or is blocked, go back to the OTP screen
+            else if (response.statusCode == 406 || response.statusCode == 401 || response.statusCode == 429) {
+              otp = null;
+              _setLoginStatus(LoginStatus.OtpStep);
+              _messageProvider.setMessage(
+                response.statusCode == 406
+                    ? AppString.completeRegistrationOtpExpired
+                    : response.statusCode == 401
+                    ? AppString.confirmEmailWrongOtp
+                    : AppString.confirmEmailTooManyAttempts,
                 MessageType.ERROR,
               );
             }
@@ -1221,6 +1255,11 @@ class LoginProvider extends ChangeNotifier {
             else if (response.statusCode == 401) {
               _setLoginStatus(LoginStatus.OtpStep);
               _messageProvider.setMessage(AppString.confirmEmailWrongOtp, MessageType.ERROR);
+            }
+            // too many wrong attempts, the OTP is blocked
+            else if (response.statusCode == 429) {
+              _setLoginStatus(LoginStatus.OtpStep);
+              _messageProvider.setMessage(AppString.confirmEmailTooManyAttempts, MessageType.ERROR);
             }
             // OTP expired
             else if (response.statusCode == 406) {

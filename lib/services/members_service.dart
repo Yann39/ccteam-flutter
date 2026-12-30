@@ -77,11 +77,13 @@ class MembersService {
   }
 
   /// Complete the registration for the specified member account, especially by setting the specified password.
-  Future<http.Response> completeRegistration(String email, String passcode) {
+  /// The one-time password used to confirm the e-mail address is required again, to prove that the request comes from
+  /// the owner of that address.
+  Future<http.Response> completeRegistration(String email, String passcode, String otp) {
     return http.post(
       Uri.parse(API_BASE_URL + API_COMPLETE_REGISTRATION_ENDPOINT),
       headers: <String, String>{'Content-Type': 'application/json; charset=UTF-8'},
-      body: jsonEncode(<String, String>{'email': email, 'password': passcode}),
+      body: jsonEncode(<String, String>{'email': email, 'password': passcode, 'otp': otp}),
     );
   }
 

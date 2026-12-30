@@ -187,6 +187,7 @@ class AppString {
   static const String confirmEmailNoAccountFound = "Aucun compte trouvé avec l'adresse e-mail spécifiée";
   static const String confirmEmailOtpExpired = "Le code indiqué a expiré";
   static const String confirmEmailWrongOtp = "Le code indiqué n'est pas valide";
+  static const String confirmEmailTooManyAttempts = "Trop de codes erronés, veuillez demander un nouveau code";
   static const String confirmEmailUnexpectedResponse =
       "Une erreur inattendue est survenue lors de la confirmation de votre adresse e-mail. Si le problème persite, contactez un administrateur";
   static const String confirmEmailError =
@@ -195,6 +196,10 @@ class AppString {
   static const String completeRegistrationMissingData =
       "Des données sont manquantes, vérifiez que vous avez bien rempli tous les champs obligatoires. Si le problème persite, contactez un administrateur";
   static const String completeRegistrationNoAccountFound = "Aucun compte trouvé avec l'adresse e-mail spécifiée";
+  static const String completeRegistrationOtpExpired =
+      "Le code reçu par e-mail a expiré, veuillez en demander un nouveau pour finaliser votre inscription";
+  static const String completeRegistrationAlreadyDone =
+      "Votre inscription est déjà finalisée, vous pouvez vous connecter avec votre code d'accès";
   static const String completeRegistrationUnexpectedResponse =
       "Une erreur inattendue est survenue lors de la finalisation de votre inscription. Si le problème persite, contactez un administrateur";
   static const String completeRegistrationError =

@@ -2,28 +2,30 @@
 
 in progress
 
-- Added a club page, opened from the drawer or the "Le club" card of the home page: logo, founding year and link to
-  the website in the header, then three tabs, the history of the club, a small org chart of the board and the
-  members, and statistics (members, events and rides per year, circuits visited). Administrators write the history
-  (in Markdown, like the news), the founding year and the website
+- Added a dedicated page for the club, with the history of the club, a small organigram of the board and the
+  members, and some statistics
 - Added a "Try the demo" button on the login screen, opening a read-only demo with fictitious data, without e-mail
-  nor passcode (only when the app is built with `DEMO_API_BASE_URL`). The demo shows galleries of its own Lychee
-  album, never the club photos (only when the app is built with `LYCHEE_DEMO_ROOT_ALBUM_ID`)
-- Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events, members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
+  nor passcode
+- Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events,
+  members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
 - Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
-- Fixed the event, member, lap record and bike pages showing the entered values when the save failed, and the brand of a bike or the bike of a lap record picked in a cancelled edit
+- Fixed the event, member, lap record and bike pages showing the entered values when the save failed, and the brand of a
+  bike or the bike of a lap record picked in a canceled edit
 - Fixed a double tap on the save button of the bike and member forms sending the form twice
 - Fixed a possible crash when opening the edit form of a news item
-- Fixed the avatars always saved as PNG, much heavier than needed for a photo, with the name (and so the type) of the
-  original image: they are now JPEG images compressed once (PNG only when they have transparent pixels), without the
-  metadata of the original photo (GPS position...), and the name follows the actual format
-- Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
-  on an Android emulator (see the README)
+- Fixed the avatars always saved as PNG, much heavier than needed for a photo, they are now JPEG images compressed once
+  (PNG only when they have transparent pixels), without the metadata of the original photo, and the name follows the
+  actual format
 - Fixed the membership fees of a member not sorted, they are now listed from the most recent year to the oldest
 - Fixed the logo badge of the bike page header going over the tabs while scrolling, it now shrinks as the header
   collapses (same on the club page)
 - The bars of the charts per year now take the whole width, with just a thin gap between them
+- The code received by e-mail is now also checked when choosing the passcode at the end of the registration. When the
+  code has expired or the application was closed in the meantime, a new code is asked before choosing the passcode
+- Added a message when a code received by e-mail is blocked after too many wrong attempts
 - Fixed the links in the content of a news item doing nothing when tapped
+- Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
+  on an Android emulator (see the README)
 
 # 1.3.3
 
