@@ -20,6 +20,7 @@ in progress
 - Fixed the logo badge of the bike page header going over the tabs while scrolling, it now shrinks as the header
   collapses (same on the club page)
 - The bars of the charts per year now take the whole width, with just a thin gap between them
+- Fixed the red of the app bars slightly changing when scrolling
 - The code received by e-mail is now also checked when choosing the passcode at the end of the registration. When the
   code has expired or the application was closed in the meantime, a new code is asked before choosing the passcode
 - The codes received by e-mail now have 6 digits instead of 4

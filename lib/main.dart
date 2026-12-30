@@ -490,6 +490,8 @@ class CCTeamApp extends StatelessWidget {
         theme: ThemeData().copyWith(
           appBarTheme: AppBarTheme(
             backgroundColor: Colors.red[700]!,
+            // keep the same red when the content scrolls under the bar, Material 3 tints it by default
+            surfaceTintColor: Colors.transparent,
             iconTheme: IconThemeData(color: Colors.white),
             titleTextStyle: TextStyle(color: Colors.white, fontSize: 18),
           ),
