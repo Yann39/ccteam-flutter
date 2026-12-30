@@ -30,6 +30,7 @@ in progress
   administrator instead of the ones of the member, and the administrator was then displayed as the pilot
 - Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
   on an Android emulator (see the README)
+- Upgraded Dart and Flutter
 
 # 1.3.3
 
