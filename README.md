@@ -39,28 +39,33 @@
 
 CCTeam is a motorcycle racing club that organizes events and activities for motorcycle racing enthusiasts.
 
-The CCTeam Flutter application provides a platform for admins to manage the club, and members to stay updated on club news, events, and activities. 
+The CCTeam Flutter application provides a platform for admins to manage the club, and members to stay updated on club
+news, events, and activities.
 It also allows members to manage their profiles, bikes, lap records, and organize their riding sessions.
 
 ## Features
 
 - **Admin functionalities** (also have member functionalities) :
-  - Manage news, events, members and tracks (create / edit / delete).
-  - Manage membership status and board roles of members.
-  - Describe the club (history, founding year, website) on the club page.
+    - Manage news, events, members and tracks (create / edit / delete).
+    - Manage membership status and board roles of members.
+    - Describe the club (history, founding year, website) on the club page.
 
 - **Member functionalities**:
-  - View news, events, members and tracks details (lap records, bike servicing, etc.).
-  - View the club page: the org chart of its board, its history and its statistics (members, events and rides per year, circuits visited).
-  - Manage their profile (avatar, contact details, etc.).
-  - Manage their bikes, including specifications, equipment, and servicing records.
-  - Organize their riding sessions by joining or leaving sessions.
-  - Record and manage lap times on different tracks.
-  - View statistics and performance metrics.
-  - View the photo gallery of the club's events and activities.
-  - Push notifications for event reminders, bike servicing reminders, and new news items.
+    - View news, events, members and tracks details (lap records, bike servicing, etc.).
+    - View the club page: the org chart of its board, its history and its statistics (members, events and rides per
+      year, circuits visited).
+    - Manage their profile (avatar, contact details, etc.).
+    - Manage their bikes, including specifications, equipment, and servicing records.
+    - Organize their riding sessions by joining or leaving sessions.
+    - Record and manage lap times on different tracks.
+    - View statistics and performance metrics.
+    - View the photo gallery of the club's events and activities.
+    - Push notifications for event reminders, bike servicing reminders, and new news items.
 
 ## Screenshots
+
+<details open>
+   <summary><a>Show/hide</a></summary>
 
 ![Login page screenshot](doc/login.jpg "Login page")
 ![Passcode page screenshot](doc/passcode.jpg "Passcode page")
@@ -70,6 +75,9 @@ It also allows members to manage their profiles, bikes, lap records, and organiz
 ![Account statistics page screenshot](doc/account_statistics.jpg "Account statistics page")
 ![Edit profile page screenshot](doc/edit_profile.jpg "Edit profile page")
 ![Edit avatar page screenshot](doc/edit_avatar.jpg "Edit avatar page")
+![Club page screenshot](doc/club.jpg "Club page")
+![Club org chart page screenshot](doc/club_org_chart.jpg "Club org chart page")
+![Club statistics page screenshot](doc/club_statistics.jpg "Club statistics page")
 ![Lap times page screenshot](doc/chronos.jpg "Lap times page")
 ![Lap time detail page screenshot](doc/chrono_detail.jpg "Lap time detail page")
 ![Events page screenshot](doc/events.jpg "Events page")
@@ -83,8 +91,11 @@ It also allows members to manage their profiles, bikes, lap records, and organiz
 ![Bike equipment page screenshot](doc/bike_equipment.jpg "Bike equipment page")
 ![Bike maintenance page screenshot](doc/bike_maintenance.jpg "Bike maintenance page")
 ![Bike maintenance history page screenshot](doc/maintenance_history.jpg "Bike maintenance history page")
+![Bike statistics page screenshot](doc/bike_statistics.jpg "Bike statistics page")
 ![Track details page screenshot](doc/track_detail.jpg "Track detail page")
 ![Photo gallery page screenshot](doc/gallery.jpg "Photo gallery page")
+
+</details>
 
 # Prerequisites
 
@@ -224,7 +235,8 @@ and make sure the [Tests](#tests) are passing.
 ## Play Store
 
 To publish the app on the Play Store, you need to create a signed APK or AAB file.
-You can follow the official Flutter documentation for [building and releasing an Android app](https://flutter.dev/docs/deployment/android).
+You can follow the official Flutter documentation
+for [building and releasing an Android app](https://flutter.dev/docs/deployment/android).
 
 Once done, on each release, in _pubspec.yaml_, upgrade version code and name
 in the format `<versionName>`+`<versionCode>`, i.e. :
@@ -245,7 +257,8 @@ flutter build appbundle --dart-define=API_BASE_URL=https://ccteam.example.com/cc
 ```
 
 > [!important]
-> Don't forget to set the API_BASE_URL, LYCHEE_BASE_URL and LYCHEE_ROOT_ALBUM_ID environment variables when building the app for release, otherwise the app won't work properly.
+> Don't forget to set the API_BASE_URL, LYCHEE_BASE_URL and LYCHEE_ROOT_ALBUM_ID environment variables when building the
+app for release, otherwise the app won't work properly.
 > `DEMO_API_BASE_URL` is optional, without it the release has no demo. `LYCHEE_DEMO_ROOT_ALBUM_ID` is optional too,
 > without it the demo has no gallery.
 
@@ -287,13 +300,13 @@ The Galaxy S25 emulator (1080 × 2340) gives the proportions of the screenshots 
 connected, pick one with `-Device emulator-5554` (see `adb devices`).
 
 The app is built in debug mode with `SCREENSHOTS=true`: no debug banner, and no mark of the demo (corner ribbon,
-notice of the drawer, "Quitter la démo"), the demo account showing as the admin it acts as. `flutter drive` installs this
-build over the debug app of the device (_net.ccteam.dev_) and uninstalls it at the end: the debug app is no longer on
-the device afterwards, with its session, `flutter run` installs it again. The Play Store app (_net.ccteam_) is not
+notice of the drawer, "Quitter la démo"), the demo account showing as the admin it acts as. `flutter drive` installs
+this build over the debug app of the device (_net.ccteam.dev_) and uninstalls it at the end: the debug app is no longer
+on the device afterwards, with its session, `flutter run` installs it again. The Play Store app (_net.ccteam_) is not
 touched. Each screenshot waits for the images of the screen (avatars, photos), downloaded again on each run.
 
-The test finds its way by texts and icons (_Barcelone - Circuit de Catalunya_, _Lédenon_, _Julien Rochat_, the
-_YZF-R6_ of the demo account...): a change of the screens or of the demo data may need a change of the test.
+The test finds its way by texts and icons (_Barcelone - Circuit de Catalunya_, _Lédenon_, _Julien Rochat_, the _YZF-R6_
+of the demo account...): a change of the screens or of the demo data may need a change of the test.
 
 # Data privacy
 
@@ -319,13 +332,16 @@ This project was not "vibe coded".
 
 [General Public License (GPL) v3](https://www.gnu.org/licenses/gpl-3.0.en.html)
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either
-version 3 of the License, or (at your option) any later version.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version.
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License along with this program. If not, see <http://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program. If not,
+see <http://www.gnu.org/licenses/>.
 
 ## Exceptions
 

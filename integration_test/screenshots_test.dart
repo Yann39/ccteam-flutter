@@ -136,6 +136,10 @@ void main() {
     await _back(tester);
     await _openTab(tester, find.text(AppString.equipmentTitle), of: find.byType(TabBar));
     await _screenshot(tester, 'bike_equipment');
+    await _openTab(tester, find.text(AppString.statistics), of: find.byType(TabBar));
+    // the chart of the km is hidden by default
+    await _showChart(tester, AppString.statsKmEstimated, find.byType(KmProgressLineChart));
+    await _screenshot(tester, 'bike_statistics');
     await _back(tester);
     await _back(tester);
 
@@ -258,7 +262,7 @@ Future<void> _scrollToTop(WidgetTester tester, Finder finder) async {
   await _settle(tester);
 }
 
-/// Shows a chart of the statistics of the account, by a tap on its row ([label]) when it is hidden.
+/// Shows a chart of the statistics of the account or of a bike, by a tap on its row ([label]) when it is hidden.
 Future<void> _showChart(WidgetTester tester, String label, Finder chart) async {
   if (chart.evaluate().isEmpty) {
     await _open(tester, find.text(label));
