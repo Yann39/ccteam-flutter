@@ -48,13 +48,10 @@ class _OtpFormState extends State<OtpForm> {
   }
 
   // OTP digits
-  String? _otpDigit0;
-  String? _otpDigit1;
-  String? _otpDigit2;
-  String? _otpDigit3;
+  final List<String> _otpDigits = List.filled(OTP_LENGTH, '');
 
   // each OTP digit will be attributed a focus node so we can focus next field automatically when typing
-  List<FocusNode> _otpFocusNodes = List.generate(4, (index) => FocusNode());
+  List<FocusNode> _otpFocusNodes = List.generate(OTP_LENGTH, (index) => FocusNode());
 
   /// Method that check the OTP specified in the related form.
   /// It updates the login step status according to the result.
@@ -68,7 +65,7 @@ class _OtpFormState extends State<OtpForm> {
       _form.save();
 
       // build and set OTP from collected digits
-      Provider.of<LoginProvider>(context, listen: false).otp = "$_otpDigit0$_otpDigit1$_otpDigit2$_otpDigit3";
+      Provider.of<LoginProvider>(context, listen: false).otp = _otpDigits.join();
 
       _log.info("OTP to be sent ${Provider.of<LoginProvider>(context, listen: false).otp}");
 
@@ -102,30 +99,13 @@ class _OtpFormState extends State<OtpForm> {
         onChanged: (value) => {
           if (value.isEmpty && digitId > 0)
             _otpFocusNodes[digitId - 1].requestFocus()
-          else if (value.isNotEmpty && digitId < 3)
+          else if (value.isNotEmpty && digitId < OTP_LENGTH - 1)
             _otpFocusNodes[digitId + 1].requestFocus(),
         },
         maxLines: 1,
         inputFormatters: [LengthLimitingTextInputFormatter(1)],
-        onSaved: (val) => {
-          if (digitId == 0)
-            _otpDigit0 = val!
-          else if (digitId == 1)
-            _otpDigit1 = val!
-          else if (digitId == 2)
-            _otpDigit2 = val!
-          else if (digitId == 3)
-            _otpDigit3 = val!,
-        },
-        initialValue: digitId == 0
-            ? _otpDigit0
-            : digitId == 1
-            ? _otpDigit1
-            : digitId == 2
-            ? _otpDigit2
-            : digitId == 3
-            ? _otpDigit3
-            : null,
+        onSaved: (val) => _otpDigits[digitId] = val!,
+        initialValue: _otpDigits[digitId],
       ),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.blue[700]!, width: 2.0),
@@ -142,7 +122,8 @@ class _OtpFormState extends State<OtpForm> {
 
     final _otpField = Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: <Widget>[_otpDigitBox(0), _otpDigitBox(1), _otpDigitBox(2), _otpDigitBox(3)],
+      // flexible so that the boxes shrink on narrow screens
+      children: List.generate(OTP_LENGTH, (index) => Flexible(child: _otpDigitBox(index))),
     );
 
     final _otpVerifyButton = Builder(

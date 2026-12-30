@@ -60,5 +60,8 @@ const String DATE_FORMAT_TXT = 'dd MMM yyyy HH:mm';
 const String DATE_FORMAT_DAY = 'dd/MM/yyyy';
 const String PRICE_FORMAT = '####.##';
 const int OTP_VALIDITY = 600;
+
+// Number of digits of the one-time passwords sent by e-mail, must match the one of the backend
+const int OTP_LENGTH = 6;
 const double UI_FORM_PADDING = 16.0;
 const double UI_FORM_FIELD_SPACING = 8.0;

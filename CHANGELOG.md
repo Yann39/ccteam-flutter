@@ -2,10 +2,10 @@
 
 in progress
 
-- Added a dedicated page for the club, with the history of the club, a small organigram of the board and the
-  members, and some statistics
 - Added a "Try the demo" button on the login screen, opening a read-only demo with fictitious data, without e-mail
   nor passcode
+- Added a dedicated page for the club, with the history of the club, a small organigram of the board and the
+  members, and some statistics
 - Fixed pages closing and lists changing when the server failed or refused a deletion, creation or update (news, events,
   members, bikes, lap records, circuits, tracks): the page now stays open and shows the error
 - Fixed the member page staying open and empty after deleting a member, it now goes back to the previous page
@@ -22,6 +22,7 @@ in progress
 - The bars of the charts per year now take the whole width, with just a thin gap between them
 - The code received by e-mail is now also checked when choosing the passcode at the end of the registration. When the
   code has expired or the application was closed in the meantime, a new code is asked before choosing the passcode
+- The codes received by e-mail now have 6 digits instead of 4
 - Added a message when a code received by e-mail is blocked after too many wrong attempts
 - Fixed the links in the content of a news item doing nothing when tapped
 - Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,

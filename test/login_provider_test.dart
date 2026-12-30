@@ -65,7 +65,7 @@ void main() {
 
   test('the code confirming the e-mail is sent again with the passcode', () async {
     statuses = {'confirmEmail': 202, 'completeRegistration': 200};
-    provider.otp = '0042';
+    provider.otp = '000042';
 
     await withBackend(() async {
       await provider.submitOtp();
@@ -73,7 +73,7 @@ void main() {
       await provider.completeRegistration('123456');
     });
 
-    expect(lastBody, {'email': 'jane@example.com', 'password': '123456', 'otp': '0042'});
+    expect(lastBody, {'email': 'jane@example.com', 'password': '123456', 'otp': '000042'});
     expect(provider.loginStatus, LoginStatus.PasscodeStep);
     expect(provider.otp, isNull);
   });
@@ -97,7 +97,7 @@ void main() {
   refusals.forEach((status, message) {
     test('back to the code screen when the passcode is refused with $status', () async {
       statuses = {'completeRegistration': status};
-      provider.otp = '0042';
+      provider.otp = '000042';
 
       await withBackend(() => provider.completeRegistration('123456'));
 
@@ -108,7 +108,7 @@ void main() {
 
   test('login when the registration was already completed', () async {
     statuses = {'completeRegistration': 409};
-    provider.otp = '0042';
+    provider.otp = '000042';
 
     await withBackend(() => provider.completeRegistration('123456'));
 
@@ -118,7 +118,7 @@ void main() {
 
   test('blocked code when confirming the e-mail', () async {
     statuses = {'confirmEmail': 429};
-    provider.otp = '0042';
+    provider.otp = '000042';
 
     await withBackend(() => provider.submitOtp());
 
