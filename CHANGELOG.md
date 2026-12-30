@@ -25,6 +25,8 @@ in progress
 - The codes received by e-mail now have 6 digits instead of 4
 - Added a message when a code received by e-mail is blocked after too many wrong attempts
 - Fixed the links in the content of a news item doing nothing when tapped
+- Fixed the edition of the lap record of another member by an administrator: the form proposed the bikes of the
+  administrator instead of the ones of the member, and the administrator was then displayed as the pilot
 - Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
   on an Android emulator (see the README)
 

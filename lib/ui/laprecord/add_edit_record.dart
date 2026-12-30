@@ -18,10 +18,12 @@
  */
 
 import 'package:ccteam/models/bike.dart';
+import 'package:ccteam/models/member.dart';
 import 'package:ccteam/models/track.dart';
 import 'package:ccteam/providers/login_provider.dart';
 import 'package:ccteam/providers/message_provider.dart';
 import 'package:ccteam/providers/record_creation_provider.dart';
+import 'package:ccteam/services/members_service.dart';
 import 'package:ccteam/services/tracks_service.dart';
 import 'package:ccteam/utils/bike_utils.dart';
 import 'package:ccteam/utils/constants.dart';
@@ -56,6 +58,9 @@ class _AddEditRecordState extends State<AddEditRecord> {
   Future<List<Track>>? _futureTracks;
   Track? _selectedTrack;
 
+  // bikes of the pilot of the record, which is not the logged member when an admin edits the record of someone else
+  late Future<List<Bike>> _futureBikes;
+
   // local state for the record visibility switch
   bool _isPublic = true;
 
@@ -69,6 +74,16 @@ class _AddEditRecordState extends State<AddEditRecord> {
       _datePickerController.text = DateFormat(DATE_FORMAT_DAY).format(record.recordDate!);
     }
     _isPublic = record.isPublic ?? true;
+    _futureBikes = _fetchPilotBikes(record.member);
+  }
+
+  /// Get the bikes of the specified [pilot], or of the logged member for a new record.
+  Future<List<Bike>> _fetchPilotBikes(Member? pilot) async {
+    final Member? loggedMember = Provider.of<LoginProvider>(context, listen: false).loggedMember;
+    if (pilot?.id == null || pilot!.id == loggedMember?.id) {
+      return loggedMember?.bikes ?? <Bike>[];
+    }
+    return (await new MembersService().getMemberById(pilot.id!)).bikes ?? <Bike>[];
   }
 
   /// Initialize and display a Date picker related to the specified
@@ -102,7 +117,8 @@ class _AddEditRecordState extends State<AddEditRecord> {
       // this invokes each onSaved event
       form.save();
 
-      Provider.of<RecordCreationProvider>(context, listen: false).record.member = Provider.of<LoginProvider>(
+      // a new record belongs to the logged member, an existing one keeps its pilot
+      Provider.of<RecordCreationProvider>(context, listen: false).record.member ??= Provider.of<LoginProvider>(
         context,
         listen: false,
       ).loggedMember;
@@ -255,30 +271,47 @@ class _AddEditRecordState extends State<AddEditRecord> {
       validator: (val) => val == null ? AppString.recordConditionMandatory : null,
     );
 
-    final _bikeField = DropdownButtonFormField<Bike>(
-      initialValue: _recordCreationProvider.selectedBike,
-      isExpanded: true,
-      decoration: const InputDecoration(
-        icon: Icon(CustomIcons.motorbike_plain),
-        hintText: AppString.recordBikeHint,
-        labelText: AppString.recordBikeLabel,
-      ),
-      items: Provider.of<LoginProvider>(context, listen: false).loggedMember!.bikes!.map((Bike bike) {
-        return DropdownMenuItem<Bike>(
-          value: bike,
-          child: Row(
-            children: <Widget>[
-              _bikeLogo(bike.manufacturer),
-              const SizedBox(width: 8.0),
-              Flexible(child: Text("${bike.manufacturer} ${bike.modelName}", overflow: TextOverflow.ellipsis)),
-            ],
-          ),
-        );
-      }).toList(),
-      onChanged: (Bike? val) {
-        _recordCreationProvider.selectBike(val!);
+    final _bikeField = FutureBuilder<List<Bike>>(
+      future: _futureBikes,
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          final Bike? selectedBike = _recordCreationProvider.selectedBike;
+          final List<Bike> bikes = <Bike>[
+            ...snapshot.data!,
+            // the selected bike must be in the list, even if the pilot does not own it anymore
+            if (selectedBike != null && !snapshot.data!.contains(selectedBike)) selectedBike,
+          ];
+          return DropdownButtonFormField<Bike>(
+            initialValue: selectedBike,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              icon: Icon(CustomIcons.motorbike_plain),
+              hintText: AppString.recordBikeHint,
+              labelText: AppString.recordBikeLabel,
+            ),
+            items: bikes.map((Bike bike) {
+              return DropdownMenuItem<Bike>(
+                value: bike,
+                child: Row(
+                  children: <Widget>[
+                    _bikeLogo(bike.manufacturer),
+                    const SizedBox(width: 8.0),
+                    Flexible(child: Text("${bike.manufacturer} ${bike.modelName}", overflow: TextOverflow.ellipsis)),
+                  ],
+                ),
+              );
+            }).toList(),
+            onChanged: (Bike? val) {
+              _recordCreationProvider.selectBike(val!);
+            },
+            validator: (val) => val == null ? AppString.recordBikeMandatory : null,
+          );
+        } else if (snapshot.hasError) {
+          return Text("${snapshot.error}");
+        }
+        // By default, show a loading spinner
+        return CircularProgressIndicator();
       },
-      validator: (val) => val == null ? AppString.recordBikeMandatory : null,
     );
 
     final _commentsField = TextFormField(
