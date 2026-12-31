@@ -380,7 +380,8 @@ class NewsDetail extends StatelessWidget {
                       ThemeData(
                         textTheme: const TextTheme(bodyMedium: TextStyle(fontSize: 14.0, color: Colors.black87)),
                       ),
-                    ),
+                      // the links take the main color of the theme by default
+                    ).copyWith(a: const TextStyle(color: Colors.blue)),
                   ),
                 ),
               ],

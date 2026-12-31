@@ -32,6 +32,7 @@ in progress
   on an Android emulator (see the README)
 - Upgraded Dart and Flutter
 - Upgraded the Android Gradle Plugin and Kotlin
+- Upgraded dependencies
 
 # 1.3.3
 
