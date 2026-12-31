@@ -1,6 +1,6 @@
-# 1.4.0
+# 2.0.0
 
-in progress
+2026-12-31
 
 - Added a "Try the demo" button on the login screen, opening a read-only demo with fictitious data, without e-mail
   nor passcode
