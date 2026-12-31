@@ -31,6 +31,7 @@ in progress
 - Added `tool/screenshots.ps1`, taking the screenshots of the documentation and of the website on the demo by itself,
   on an Android emulator (see the README)
 - Upgraded Dart and Flutter
+- Upgraded the Android Gradle Plugin and Kotlin
 
 # 1.3.3
 

@@ -104,7 +104,8 @@ Before starting, ensure you have the following installed on your system:
 ## Java Development Kit (JDK)
 
 - **Minimum:** Java 21 (LTS recommended)
-- **Gradle 9.6.1** requires Java 21 or higher
+- **Android Gradle Plugin 9.3.1** requires Java 21 or higher
+- If `JAVA_HOME` is an older version: `flutter config --jdk-dir="<path to a JDK 21>"`
 - **NOT compatible with Java 25+** (will fail with "Incompatible Gradle JVM version" error)
 - Download from [Adoptium](https://adoptium.net/) or use your IDE's bundled JBR
 
@@ -113,14 +114,14 @@ Before starting, ensure you have the following installed on your system:
 - **compileSdk:** 37 (configured in `build.gradle`)
 - **minSdk:** 21 (or Flutter's default)
 - **targetSdk:** 36
-- **Android Gradle Plugin (AGP):** 9.1.1
+- **Android Gradle Plugin (AGP):** 9.3.1
 
 ## Build Tools
 
 - **Gradle:** 9.6.1 (defined in `gradle-wrapper.properties`)
-- **Kotlin:** 2.4.10 (defined in `settings.gradle`)
-- **Dart:** 3.12.2+
-- **Flutter:** 3.44.8+
+- **Kotlin:** 2.4.20 (defined in `settings.gradle`)
+- **Dart:** 3.14.0+
+- **Flutter:** 3.50.4+
 
 # Installation
 
